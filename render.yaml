@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: stride-pro-max
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/server.js
+    healthCheckPath: /api/ping
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: ADMIN_TOKEN
+        sync: false
