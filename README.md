@@ -2,6 +2,9 @@
 
 Zero-dependency Node.js website for **Stride Pro Max** (Sialkot, Punjab, Pakistan · Saudi Arabia unit · ships worldwide).
 
+- **Repo:** https://github.com/firefestgame-spec/stride-pro-max
+- **Static preview (GitHub Pages):** https://firefestgame-spec.github.io/stride-pro-max/ — catalog, cart, tracking UI and WhatsApp/email fallbacks work. Order API, admin inbox and push alerts need the Node server (see `DEPLOY.md`).
+
 ## What is in this project
 
 | Path | Purpose |
