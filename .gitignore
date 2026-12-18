@@ -3,5 +3,6 @@ temp/
 design/
 *.log
 data/orders.log
+tools/
 .DS_Store
 Thumbs.db

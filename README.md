@@ -39,6 +39,14 @@ npm start
 
 On Windows you can also double-click `server/start.bat`.
 
+### Free public URL (no signup, no card)
+
+Double-click **`start-public.bat`** — it:
+1. Generates a strong admin token (saved in `temp\admin-token.txt`) and starts the order server on port `3111`.
+2. Downloads/starts Cloudflare's free quick tunnel and prints a public `https://....trycloudflare.com` link in the window.
+
+That public link has the full site + order API + `/admin` + alerts. Keep the window open and the PC awake; closing it or restarting gives a new link. For a 24/7 permanent URL with a custom domain, deploy to Render (`DEPLOY.md`).
+
 ## Orders — how they reach the business
 
 1. Customer places an order on the site → `POST /api/order` → saved to `data/orders.json`.
