@@ -47,6 +47,8 @@ Double-click **`start-public.bat`** — it:
 
 That public link has the full site + order API + `/admin` + alerts. Keep the window open and the PC awake; closing it or restarting gives a new link. For a 24/7 permanent URL with a custom domain, deploy to Render (`DEPLOY.md`).
 
+**Free phone alerts without any account:** `start-public.bat` also creates an ntfy topic and prints `https://ntfy.sh/<topic>`. Open that link on your phone (or subscribe in the free ntfy app) and every order/quote becomes a push notification. See `NOTIFICATIONS.md`.
+
 ## Orders — how they reach the business
 
 1. Customer places an order on the site → `POST /api/order` → saved to `data/orders.json`.

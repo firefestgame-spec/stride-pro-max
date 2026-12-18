@@ -45,6 +45,7 @@ function tokenOk(given) {
    - WhatsApp : CALLMEBOT_PHONE (+92...) + CALLMEBOT_APIKEY
    - Discord  : DISCORD_WEBHOOK_URL
    - Webhook  : NOTIFY_WEBHOOK_URL (Zapier / Make / custom)
+   - Ntfy     : NTFY_TOPIC (free phone push, no account - ntfy.sh/<topic>)
    ------------------------------------------------------------ */
 function notifyChannels() {
   const out = [];
@@ -52,6 +53,7 @@ function notifyChannels() {
   if (process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY) out.push('whatsapp');
   if (process.env.DISCORD_WEBHOOK_URL) out.push('discord');
   if (process.env.NOTIFY_WEBHOOK_URL) out.push('webhook');
+  if (process.env.NTFY_TOPIC) out.push('ntfy');
   return out;
 }
 
@@ -116,6 +118,21 @@ function sendTextNotifications(text) {
     jobs.push(postJSON(process.env.NOTIFY_WEBHOOK_URL, { event: 'order.created', text: text, order: order })
       .then(function (r) { return { channel: 'webhook', ok: true, status: r.status }; },
             function (e) { return { channel: 'webhook', ok: false, error: e.message }; }));
+  }
+  if (channels.indexOf('ntfy') >= 0) {
+    const topic = String(process.env.NTFY_TOPIC).replace(/[^A-Za-z0-9_-]/g, '');
+    jobs.push(fetch('https://ntfy.sh/' + topic, {
+      method: 'POST',
+      headers: {
+        'Title': 'Stride Pro Max',
+        'Tags': 'bell',
+        'Priority': 'high',
+        'Content-Type': 'text/plain; charset=utf-8'
+      },
+      body: text.slice(0, 3500),
+      signal: AbortSignal.timeout(10000)
+    }).then(function (r) { return { channel: 'ntfy', ok: r.ok, status: r.status }; },
+            function (e) { return { channel: 'ntfy', ok: false, error: e.message }; }));
   }
   return Promise.all(jobs).then(function (results) {
     results.forEach(function (r) {

@@ -16,7 +16,19 @@ Ab jab bhi order aayega (page open ho to):
 
 > Note: Sound/desktop alert ke liye admin page browser mein khula rehna chahiye (tab background mein bhi chalega, lekin browser background tabs ko throttle kar sakta hai — is liye phone push neeche wala setup best hai).
 
-## 2. Phone par instant push (page band ho to bhi) — Telegram (free, 2 minute)
+## 2. Phone par instant push (page band ho to bhi) — ntfy (free, no account, fastest)
+1. `start-public.bat` chalane par ek topic ban jata hai aur screen par link dikhta hai, e.g. `https://ntfy.sh/spm-orders-xxxxxxxxxxxx`.
+2. Wohi link phone browser mein kholo → **Subscribe** dabao, ya **ntfy** app (Play Store / App Store) install karke wohi topic subscribe karo.
+3. Bas — har naya order/quote us phone par notification ban kar aayega. Koi signup, email, card ya OTP nahi.
+
+Manual setup ke liye server env:
+```powershell
+$env:NTFY_TOPIC="spm-orders-yourrandomtopic"
+node server/server.js
+```
+Topic sirf aap ko pata hona chahiye (random rakho) — jo bhi topic subscribe karega usay alerts milenge.
+
+## 3. Phone par instant push — Telegram (free, 2 minute)
 1. Telegram mein **@BotFather** ko message karo → `/newbot` → naam do → **bot token** copy karo
 2. Apne naye bot ko koi bhi message bhejo (e.g. `hi`)
 3. Browser mein kholo: `https://api.telegram.org/bot<TOKEN>/getUpdates` → `"chat":{"id":123456789}` mein **chat id** copy karo
@@ -31,7 +43,7 @@ node server/server.js
 
 `start-telegram.bat` (project root mein) mein token/chat id bhar ke double-click bhi kar sakte ho.
 
-## 3. WhatsApp par instant message (optional) — CallMeBot (free)
+## 4. WhatsApp par instant message (optional) — CallMeBot (free)
 1. Apna WhatsApp kholo, is number ko save karo: **+34 644 51 95 23**
 2. Is number par WhatsApp message bhejo: `I allow callmebot to send me messages`
 3. Reply mein **apikey** aayega
@@ -46,6 +58,7 @@ node server/server.js
 ## Other channels
 | Channel | Env variables |
 |---|---|
+| ntfy (phone push, no account) | `NTFY_TOPIC` — subscribe at `https://ntfy.sh/<topic>` |
 | Discord | `DISCORD_WEBHOOK_URL` (channel → Integrations → Webhooks) |
 | Custom webhook (Zapier/Make/own app) | `NOTIFY_WEBHOOK_URL` — order JSON POST hota hai `{event:"order.created", text, order}` |
 | Telegram | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
@@ -66,7 +79,8 @@ curl -X POST http://localhost:3000/api/notify-test -H "X-Admin-Token: YOUR_ADMIN
 ## Live (Render) par
 Render dashboard → your service → **Environment** → ye variables add karo → auto redeploy:
 - `ADMIN_TOKEN` (strong secret)
-- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (recommended)
+- `NTFY_TOPIC` (free phone push — recommended, no account)
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional)
 - chaho to `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` / `DISCORD_WEBHOOK_URL`
 
 Phir `https://your-site.onrender.com/admin` khol ke **🔔 Enable alerts** on kar lo.
