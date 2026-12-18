@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex,nofollow" />
 <title>Order Dashboard — Stride Pro Max</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5F5F3'/%3E%3Cg transform='translate(4 4)'%3E%3Cpath d='M3.2 17L6.4 12H9.6L6.4 17Z' fill='%230A0A0C'/%3E%3Cpath d='M8.8 17L12 7H15.2L12 17Z' fill='%230A0A0C'/%3E%3Cpath d='M14.4 17L17.6 9.5H20.8L17.6 17Z' fill='%23FF5A1F'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -85,6 +86,16 @@
   .pill.shipped{color:#A78BFA;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1)}
   .pill.delivered{color:#4ADE80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.1)}
   .pill.cancelled{color:#F87171;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.1)}
+  .pill.contacted{color:#7DD3FC;border-color:rgba(125,211,252,.4);background:rgba(125,211,252,.1)}
+  .pill.quoted{color:#FBBF24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+  .pill.closed{color:#9CA3AF;border-color:rgba(156,163,175,.4);background:rgba(156,163,175,.1)}
+  .btn.on{border-color:rgba(255,90,31,.6);color:#FFB59A;background:rgba(255,90,31,.12)}
+  .inbox-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+  .inbox-head h3{font-family:var(--display);letter-spacing:.04em;font-size:18px;margin:0}
+  .inbox-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+  .subs{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(165deg,#12121A,#0B0B10);padding:16px 18px}
+  .subs-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .subs-list span{font-size:11.5px;color:#D4D4DC;padding:5px 10px;border-radius:100px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
   select.status{margin-left:auto;padding:7px 10px;border-radius:9px;background:#15151D;color:var(--text);
     border:1px solid var(--line-2);font-size:11.5px;font-family:inherit;cursor:pointer}
   .empty{text-align:center;padding:70px 20px;color:var(--muted)}
@@ -99,6 +110,21 @@
   .login .btn.primary{width:100%;justify-content:center}
   .err{color:#FF8A8A;font-size:11.5px;margin-top:10px;min-height:15px}
   .hide{display:none!important}
+  .btn.alert-on{border-color:rgba(74,222,128,.55);color:#86EFAC;background:rgba(74,222,128,.1)}
+  .btn.alert-on:hover{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.75)}
+  .toast-wrap{position:fixed;bottom:18px;right:16px;z-index:100;display:flex;flex-direction:column-reverse;gap:8px;
+    width:min(360px,calc(100vw - 32px))}
+  .toast{position:relative;padding:13px 40px 13px 15px;border-radius:14px;cursor:pointer;
+    border:1px solid rgba(255,90,31,.55);background:linear-gradient(150deg,#1B130F,#0D0C10);
+    box-shadow:0 20px 45px -18px rgba(0,0,0,.95),0 0 0 1px rgba(255,90,31,.12);
+    animation:toastIn .35s cubic-bezier(.2,.8,.2,1)}
+  .toast:hover{border-color:rgba(255,90,31,.85)}
+  .toast small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FF8B5C;margin-bottom:3px}
+  .toast b{display:block;font-size:13px;color:#fff;line-height:1.35}
+  .toast span{display:block;font-size:11.5px;color:#B4B4C0;margin-top:2px;line-height:1.5}
+  .toast .x{position:absolute;top:8px;right:10px;color:#8C8C9A;font-size:14px;line-height:1;padding:4px}
+  .toast .x:hover{color:#fff}
+  @keyframes toastIn{from{opacity:0;transform:translateX(24px) scale(.97)}to{opacity:1;transform:none}}
   @media (max-width:820px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .o-body{grid-template-columns:1fr}
@@ -131,6 +157,9 @@
     <h1>Order dashboard</h1>
     <div class="right">
       <span class="live"><i class="dot" id="liveDot"></i><span id="liveText">live</span></span>
+      <button class="btn" id="ordersBtn" type="button">📦 Orders</button>
+      <button class="btn" id="inboxBtn" type="button">💬 Inbox <b id="inboxCount">0</b></button>
+      <button class="btn" id="alertBtn" type="button" title="Sound + browser notifications for new orders">🔔 Alerts</button>
       <button class="btn" id="refreshBtn" type="button">Refresh</button>
       <button class="btn" id="csvBtn" type="button">Export CSV</button>
       <button class="btn" id="printBtn" type="button">Print</button>
@@ -139,6 +168,7 @@
   </header>
 
   <div class="wrap">
+    <div id="ordersView">
     <div class="stats">
       <div class="stat hot"><span>New orders</span><b id="sNew">0</b></div>
       <div class="stat"><span>Total orders</span><b id="sTotal">0</b></div>
@@ -163,8 +193,33 @@
 
     <div id="list"></div>
     <div class="empty hide" id="empty"><b>No orders here yet</b>Orders placed on the website will appear in this list automatically.</div>
+    </div>
+
+    <div id="inboxView" class="hide">
+      <div class="inbox-head">
+        <div>
+          <h3>Quote requests</h3>
+          <p>Sent from the website contact form. Reply on WhatsApp or email, then mark the status.</p>
+        </div>
+      </div>
+      <div id="quotesList"></div>
+      <div class="empty hide" id="quotesEmpty"><b>No quote requests yet</b>Requests sent from the website contact form will appear here.</div>
+
+      <div class="subs">
+        <div class="inbox-head" style="margin:0">
+          <div>
+            <h3>Newsletter subscribers</h3>
+            <p id="subsCount">0 subscribers</p>
+          </div>
+          <button class="btn" id="subsCsvBtn" type="button">Export CSV</button>
+        </div>
+        <div class="subs-list" id="subsList"></div>
+      </div>
+    </div>
   </div>
 </div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="assertive"></div>
 
 <script>
 (function () {
@@ -173,8 +228,133 @@
   var STATUS = ['new', 'confirmed', 'production', 'shipped', 'delivered', 'cancelled'];
   var LABEL = { new: 'New', confirmed: 'Confirmed', production: 'In production', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' };
   var orders = [];
+  var inbox = { quotes: [], subscribers: [] };
+  var seenQuotes = null;
   var state = { status: 'all', q: '' };
   var timer = null;
+  var seen = null;
+  var audioCtx = null;
+  var baseTitle = document.title;
+  var titleTimer = null;
+
+  /* ---------- new-order alerts (sound + toast + desktop notification) ---------- */
+  function alertsPref() { try { return localStorage.getItem('spm_alerts_on') !== '0'; } catch (e) { return true; } }
+  function notifPermission() { return (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported'; }
+  function updateAlertBtn() {
+    var b = $('#alertBtn');
+    if (!b) return;
+    var granted = notifPermission() === 'granted';
+    b.classList.toggle('alert-on', granted && alertsPref());
+    b.textContent = granted ? '🔔 Alerts on' : '🔔 Enable alerts';
+  }
+  function unlockAudio() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playChime() {
+    var ctx = unlockAudio();
+    if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + 0.03;
+      var notes = [[880, 0], [1174.66, 0.16], [1567.98, 0.32], [880, 1.0], [1174.66, 1.16], [1567.98, 1.32]];
+      notes.forEach(function (n) {
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = n[0];
+        var at = t0 + n[1];
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.22, at + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(at); osc.stop(at + 0.65);
+      });
+    } catch (e) {}
+  }
+  function flashTitle() {
+    if (titleTimer) return;
+    var on = false;
+    titleTimer = setInterval(function () {
+      on = !on;
+      document.title = on ? '🔔 NEW ORDER — Stride Pro Max' : baseTitle;
+    }, 900);
+  }
+  function stopTitleFlash() {
+    if (titleTimer) { clearInterval(titleTimer); titleTimer = null; }
+    document.title = baseTitle;
+  }
+  window.addEventListener('focus', stopTitleFlash);
+  function pushToast(info) {
+    var wrap = $('#toastWrap');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<span class="x" title="Dismiss">✕</span><small>' + esc(info.kicker || 'New order') + '</small><b>' + esc(info.title) + '</b>' +
+      (info.body ? '<span>' + esc(info.body) + '</span>' : '');
+    el.addEventListener('click', function (e) {
+      if (e.target && e.target.classList.contains('x')) { el.remove(); return; }
+      if (info.orderId) {
+        var card = document.querySelector('.order[data-id="' + String(info.orderId).replace(/[^A-Za-z0-9_-]/g, '') + '"]');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      el.remove();
+    });
+    wrap.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 25000);
+  }
+  function notifyNewOrders(list) {
+    if (!list.length) return;
+    playChime();
+    list.slice(0, 4).forEach(function (o, i) {
+      var c = o.customer || {};
+      var shown = o.shown || {};
+      var totalText = money(shown.total != null ? shown.total : o.total, shown.cur || o.currency || 'PKR');
+      var body = (o.qty || 0) + ' pcs · ' + [c.city, c.country].filter(Boolean).join(', ') + (c.phone ? ' · ' + c.phone : '');
+      setTimeout(function () {
+        pushToast({ kicker: '🔔 New order · ' + o.id, title: (c.name || 'New customer') + ' — ' + totalText, body: body, orderId: o.id });
+      }, i * 220);
+      if (notifPermission() === 'granted') {
+        try {
+          var n = new Notification('New order — ' + o.id, {
+            body: (c.name || '') + ' · ' + body + ' · ' + totalText,
+            icon: '/assets/logo.svg', tag: o.id, renotify: true
+          });
+          n.onclick = function () {
+            window.focus();
+            var card = document.querySelector('.order[data-id="' + String(o.id).replace(/[^A-Za-z0-9_-]/g, '') + '"]');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            n.close();
+          };
+        } catch (e) {}
+      }
+    });
+    if (list.length > 4) {
+      pushToast({ kicker: '🔔 New orders', title: '+' + (list.length - 4) + ' more new orders', body: 'Scroll the list to see every order.' });
+    }
+    flashTitle();
+  }
+  document.addEventListener('click', function () { unlockAudio(); }, { once: true });
+  function initAlertUI() {
+    $('#alertBtn').addEventListener('click', function () {
+      unlockAudio();
+      if (typeof Notification !== 'undefined' && Notification.requestPermission) {
+        Notification.requestPermission().then(function (perm) {
+          try { localStorage.setItem('spm_alerts_on', '1'); } catch (e) {}
+          updateAlertBtn();
+          playChime();
+          if (perm === 'granted') pushToast({ kicker: 'Alerts enabled', title: 'Sound + desktop notifications are ON', body: 'Every new order will pop up + chime while this page is open.' });
+          else pushToast({ kicker: 'Sound alerts ON', title: 'Sound + popup banner active', body: 'Desktop notification permission was blocked — allow notifications for this site in your browser settings to get system pop-ups too.' });
+        });
+      } else {
+        playChime();
+        pushToast({ kicker: 'Sound alerts ON', title: 'Sound + popup banner active', body: 'This browser does not support desktop notifications.' });
+      }
+    });
+    updateAlertBtn();
+  }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -220,9 +400,15 @@
     return api('/api/orders').then(function (res) {
       if (!res.ok) throw new Error(res.error || 'error');
       orders = res.orders || [];
+      var fresh = [];
+      if (seen) fresh = orders.filter(function (o) { return !seen[o.id]; });
+      if (!seen) seen = {};
+      orders.forEach(function (o) { seen[o.id] = true; });
       $('#liveDot').classList.remove('off');
       $('#liveText').textContent = 'live · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       render();
+      if (fresh.length) notifyNewOrders(fresh);
+      loadInbox();
       return res;
     }).catch(function (err) {
       $('#liveDot').classList.add('off');
@@ -346,6 +532,112 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  /* ---------- inbox: quote requests + newsletter subscribers ---------- */
+  var QLABEL = { new: 'New', contacted: 'Contacted', quoted: 'Quote sent', closed: 'Closed' };
+  var QSTATUS = ['new', 'contacted', 'quoted', 'closed'];
+
+  function loadInbox() {
+    return api('/api/inquiries').then(function (res) {
+      if (!res || !res.ok) return;
+      var quotes = res.quotes || [];
+      var fresh = [];
+      if (seenQuotes) fresh = quotes.filter(function (q) { return !seenQuotes[q.id]; });
+      if (!seenQuotes) seenQuotes = {};
+      quotes.forEach(function (q) { seenQuotes[q.id] = true; });
+      inbox = { quotes: quotes, subscribers: res.subscribers || [] };
+      renderInbox();
+      if (fresh.length) {
+        playChime();
+        fresh.slice(0, 3).forEach(function (q) {
+          pushToast({
+            kicker: '💬 New quote · ' + q.id,
+            title: (q.name || 'Website visitor') + (q.quantity ? ' — ' + q.quantity + ' pcs' : ''),
+            body: [q.sport, String(q.details || '').replace(/\s+/g, ' ')].filter(Boolean).join(' · ').slice(0, 140)
+          });
+        });
+      }
+    }).catch(function () {});
+  }
+
+  function quoteHTML(q) {
+    var wa = waNumber(q.phone);
+    var reply = encodeURIComponent('Hi ' + (q.name || '') + ', thanks for your quote request (' + q.id + ') to Stride Pro Max. ');
+    return '<article class="order ' + (q.status === 'new' ? 'new' : '') + '" data-quote="' + esc(q.id) + '">' +
+      '<div class="o-head">' +
+        '<div><div class="o-id">' + esc(q.id) + '</div>' +
+          '<div class="o-meta">' + esc(dateOf(q.createdAt)) + (q.quantity ? ' · Qty: ' + esc(q.quantity) : '') + (q.sport ? ' · ' + esc(q.sport) : '') + '</div></div>' +
+        '<div class="o-sum"><b>' + esc(QLABEL[q.status] || q.status) + '</b><span>quote request</span></div>' +
+      '</div>' +
+      '<div class="o-col" style="padding:14px 18px">' +
+        '<div class="cust"><b>' + esc(q.name) + '</b><br>' +
+          '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">' + esc(q.phone) + '</a>' +
+          (q.email ? ' · <a href="mailto:' + esc(q.email) + '">' + esc(q.email) + '</a>' : '') +
+          '<br><span style="white-space:pre-line">' + esc(q.details) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="o-foot">' +
+        '<span class="pill ' + esc(q.status) + '">' + esc(QLABEL[q.status] || q.status) + '</span>' +
+        '<a class="btn" href="https://wa.me/' + wa + '?text=' + reply + '" target="_blank" rel="noopener">WhatsApp reply</a>' +
+        (q.email ? '<a class="btn" href="mailto:' + esc(q.email) + '?subject=' + encodeURIComponent('Re: your Stride Pro Max quote ' + q.id) + '">Email reply</a>' : '') +
+        '<select class="status qstatus" data-id="' + esc(q.id) + '">' +
+          QSTATUS.map(function (s) { return '<option value="' + s + '"' + (q.status === s ? ' selected' : '') + '>' + QLABEL[s] + '</option>'; }).join('') +
+        '</select>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderInbox() {
+    var quotes = inbox.quotes || [];
+    var subs = inbox.subscribers || [];
+    var fresh = quotes.filter(function (q) { return q.status === 'new'; }).length;
+    var count = $('#inboxCount');
+    if (count) count.textContent = fresh;
+    var list = $('#quotesList');
+    if (list) list.innerHTML = quotes.map(quoteHTML).join('');
+    var empty = $('#quotesEmpty');
+    if (empty) empty.classList.toggle('hide', quotes.length > 0);
+    var sc = $('#subsCount');
+    if (sc) sc.textContent = subs.length + ' subscriber' + (subs.length === 1 ? '' : 's');
+    var sl = $('#subsList');
+    if (sl) sl.innerHTML = subs.length
+      ? subs.slice(0, 300).map(function (s) { return '<span>' + esc(s.email) + '</span>'; }).join('')
+      : '<span style="border:0;background:none;color:var(--dim);padding:0">No subscribers yet.</span>';
+  }
+
+  function setView(v) {
+    $('#ordersView').classList.toggle('hide', v !== 'orders');
+    $('#inboxView').classList.toggle('hide', v !== 'inbox');
+    $('#ordersBtn').classList.toggle('on', v === 'orders');
+    $('#inboxBtn').classList.toggle('on', v === 'inbox');
+  }
+
+  function updateQuoteStatus(id, status) {
+    return api('/api/inquiry-status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, status: status })
+    }).then(function (res) {
+      if (res && res.ok) {
+        inbox.quotes = inbox.quotes.map(function (q) { return q.id === id ? Object.assign({}, q, { status: status }) : q; });
+        renderInbox();
+      }
+    });
+  }
+
+  function subsCsv() {
+    var rows = [['Email', 'Subscribed at']];
+    (inbox.subscribers || []).forEach(function (s) { rows.push([s.email, s.createdAt]); });
+    var text = rows.map(function (r) {
+      return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stride-subscribers-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
   /* login */
   $('#loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -369,7 +661,7 @@
   function start() {
     show('app');
     if (timer) clearInterval(timer);
-    timer = setInterval(load, 15000);
+    timer = setInterval(load, 8000);
   }
 
   $('#refreshBtn').addEventListener('click', load);
@@ -401,7 +693,18 @@
     updateStatus(sel.dataset.id, sel.value);
   });
 
+  $('#ordersBtn').addEventListener('click', function () { setView('orders'); });
+  $('#inboxBtn').addEventListener('click', function () { setView('inbox'); loadInbox(); });
+  $('#quotesList').addEventListener('change', function (e) {
+    var sel = e.target.closest('select.qstatus');
+    if (!sel) return;
+    updateQuoteStatus(sel.dataset.id, sel.value);
+  });
+  $('#subsCsvBtn').addEventListener('click', subsCsv);
+
   /* boot */
+  initAlertUI();
+  setView('orders');
   if (token()) { show('app'); load().then(start); }
   else show('login');
 })();

@@ -9,11 +9,16 @@ Zero-dependency Node.js website for **Stride Pro Max** (Sialkot, Punjab, Pakista
 | `site/index.html` | Main website (exactly 20,000 lines, 28 real-photo products, PKR/USD/SAR currency, cart, bulk discounts, wishlist, lookbook, tracking, command palette). Built from `build/` — do not edit by hand. |
 | `site/links.html` | Instagram link-in-bio page (`@stridepromax`), all links working. |
 | `site/admin.html` | Live order dashboard (token protected). |
-| `server/server.js` | Order server + static file server + JSON API (`/api/order`, `/api/track`, `/api/orders`, `/api/status`, `/api/ping`). |
+| `server/server.js` | Order server + static file server + JSON API (`/api/order`, `/api/quote`, `/api/subscribe`, `/api/track`, `/api/orders`, `/api/status`, `/api/inquiries`, `/api/inquiry-status`, `/api/ping`). |
 | `data/orders.json` | Saved orders (starts as `[]`). |
+| `data/inquiries.json` | Quote requests from the website contact form (starts as `[]`). |
+| `data/subscribers.json` | Newsletter subscribers (starts as `[]`). |
 | `build/assemble.js` | Website builder. Brand details live in `SITE` at the top. |
 | `outreach/tradewheel-dec15-16-quotations.md` | Ready TradeWheel outreach scripts. |
-| `render.yaml` | One-click Render.com (free plan) blueprint. |
+| `NOTIFICATIONS.md` | Instant order alerts (dashboard sound/desktop + Telegram/WhatsApp/Discord/webhook). |
+| `DEPLOY.md` | Full go-live checklist for `stridepromax.com` (Render, DNS, storage, smoke test). |
+| `STRIDE_PRO_MAX_B2B_PLATFORM_REPORT.md` | B2B marketplace research (IncomeOn, Artomall, DirectStock, Zoobe, Aalat, Sufias) + seller signup prep. |
+| `render.yaml` | One-click Render.com blueprint (free plan; disk notes inside). |
 | `Procfile` | Start command for Railway / Heroku-style hosts. |
 
 ## Run locally
@@ -34,9 +39,10 @@ On Windows you can also double-click `server/start.bat`.
 ## Orders — how they reach the business
 
 1. Customer places an order on the site → `POST /api/order` → saved to `data/orders.json`.
-2. You open `/admin`, enter the admin token → order appears automatically (dashboard refreshes every 15 s). Shows customer name, phone, address, items, quantity, PKR base total and the amount the customer saw in their currency. You can change status (Confirmed → In production → Shipped → Delivered) and export CSV.
-3. Customer receipt has **Send on WhatsApp** (`wa.me/923713957678`) and **Email the order** (`stridepromax@gmail.com`) buttons.
-4. Customers can track orders from the site (order ID / `?order=SPM-...`).
+2. You open `/admin`, enter the admin token → order appears automatically (dashboard refreshes every 8 s). Shows customer name, phone, address, items, quantity, PKR base total and the amount the customer saw in their currency. You can change status (Confirmed → In production → Shipped → Delivered) and export CSV.
+3. New orders trigger a **chime + popup toast + desktop notification** on the dashboard, and optional **Telegram / WhatsApp / Discord / webhook push** to your phone (see `NOTIFICATIONS.md`).
+4. Customer receipt has **Send on WhatsApp** (`wa.me/923713957678`) and **Email the order** (`stridepromax@gmail.com`) buttons.
+5. Customers can track orders from the site (order ID / `?order=SPM-...`).
 
 ## Brand details
 
@@ -100,13 +106,22 @@ These can serve `site/` (`index.html`, `links.html`) for free, but they cannot r
 
 ## Security before going live
 
-- Change `ADMIN_TOKEN` (do not keep `stride-admin-2026` on the public site).
+- Set a long random `ADMIN_TOKEN` — production refuses to start without one.
+  The old default (`stride-admin-2026`) is public knowledge.
+- No card/payment data is collected or stored: checkout asks only for name,
+  phone, country, city, address and notes. Never add card fields to this site —
+  use a gateway hosted checkout if you add online payments.
+- Built-in protections: token comparison in constant time, rate limits on
+  orders/tracking/admin APIs, request body caps, path-traversal guard,
+  `noindex` admin, and security headers (`nosniff`, frame deny, referrer policy).
 - Never commit real orders or tokens to a public repository.
+- Full checklist: `DEPLOY.md`.
 
 ## Test checklist
 
 - `node build/assemble.js` → 20,000 lines, 28 products.
 - `node build/check.js` → card/token checks pass.
 - Open `/` → catalog, cart, currency switch (PKR/USD/SAR), place a test order.
-- Open `/admin` → order visible, change status, track with order ID from the site.
-- Reset `data/orders.json` to `[]` and empty `data/orders.log` after testing.
+- Quote form → toast with `SPM-Q-...` ref; newsletter → subscribed; fallback opens WhatsApp / email if server is offline.
+- Open `/admin` → order visible, inbox tab shows quotes + subscribers, change status, track with order ID from the site.
+- Reset `data/orders.json`, `data/inquiries.json`, `data/subscribers.json` to `[]` and empty `data/orders.log` after testing.

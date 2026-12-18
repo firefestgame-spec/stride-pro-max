@@ -30,20 +30,23 @@
   if (!Array.isArray(orders)) orders = [];
 
   /* ---------- live order server (server/server.js) ---------- */
-  var ONLINE = false;
+  var ONLINE = null;
+  var onlineReady = Promise.resolve(false);
   try {
-    fetch('/api/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.service === 'stride-orders') ONLINE = true;
-    }).catch(function () {});
-  } catch (e) {}
+    onlineReady = fetch('/api/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      ONLINE = !!(j && j.service === 'stride-orders');
+      return ONLINE;
+    }).catch(function () { ONLINE = false; return false; });
+  } catch (e) { ONLINE = false; }
 
   function postOrder(o) {
-    if (!ONLINE) return Promise.resolve(null);
     return fetch('/api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: o.id, source: 'website', currency: o.currency, shown: o.shown, customer: o.customer, items: o.items })
-    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.ok) ONLINE = true; return j; })
+      .catch(function () { return null; });
   }
 
   /* ---------- money ---------- */
@@ -309,16 +312,34 @@
     if ($('#coErr')) $('#coErr').hidden = true;
     closeCart();
     if (coModal) {
-      coModal.classList.add('open');
+      openModal(coModal);
       var n = $('input[name="name"]', coForm);
       if (n) n.focus({ preventScroll: true });
     }
   }
   if ($('#cartCheckout')) $('#cartCheckout').addEventListener('click', openCheckout);
 
+  function syncScrollLock() {
+    /* lock background scroll while any modal (checkout / receipt / product) is open */
+    var anyModalOpen = !!document.querySelector('.modal.open');
+    var anyCartOpen = !!(panel && panel.classList.contains('open'));
+    document.body.classList.toggle('modal-open', anyModalOpen);
+    document.body.classList.toggle('cart-open', anyCartOpen && !anyModalOpen);
+  }
+
+  function openModal(el) {
+    if (!el) return;
+    el.classList.add('open');
+    syncScrollLock();
+    var box = el.querySelector('.modal-box');
+    if (box) box.scrollTop = 0;
+  }
+
   function closeModal(el) {
     if (el) el.classList.remove('open');
+    syncScrollLock();
   }
+  window.spmSyncScrollLock = syncScrollLock;
   $$('[data-close]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       closeModal(e.target.closest('.modal'));
@@ -428,7 +449,7 @@
     if ($('#okTrack')) $('#okTrack').setAttribute('data-track-order', order.id);
     if ($('#okWa')) $('#okWa').href = waHref(order);
     if ($('#okMail')) $('#okMail').href = mailHref(order);
-    if (okModal) okModal.classList.add('open');
+    if (okModal) openModal(okModal);
   }
 
   /* mark order as sent once the customer taps the WhatsApp / email link */
@@ -543,21 +564,25 @@
 
       openReceipt(order, true);
 
-      if (!ONLINE) {
-        /* static / no server: hand the order straight to WhatsApp */
-        try { window.open(waHref(order), '_blank'); } catch (e) {}
-      }
-
-      postOrder(order).then(function (res) {
-        if (res && res.ok) {
-          order.received = true;
-          for (var k = 0; k < orders.length; k++) if (orders[k].id === order.id) orders[k].received = true;
-          saveOrders();
-          markReceived();
-          if (window.spmToast) window.spmToast('Order ' + order.id + ' received — we reply on WhatsApp.');
-        } else if (window.spmToast) {
-          window.spmToast('Order ' + order.id + ' saved — now send it on WhatsApp.');
+      onlineReady.then(function () {
+        if (ONLINE === false) {
+          /* static / no server: hand the order straight to WhatsApp */
+          try { window.open(waHref(order), '_blank'); } catch (e) {}
+          if (window.spmToast) window.spmToast('Order ' + order.id + ' saved - send it on WhatsApp.');
+          return;
         }
+        return postOrder(order).then(function (res) {
+          if (res && res.ok) {
+            order.received = true;
+            for (var k = 0; k < orders.length; k++) if (orders[k].id === order.id) orders[k].received = true;
+            saveOrders();
+            markReceived();
+            if (window.spmToast) window.spmToast('Order ' + order.id + ' received - we reply on WhatsApp.');
+          } else {
+            try { window.open(waHref(order), '_blank'); } catch (e) {}
+            if (window.spmToast) window.spmToast('Order ' + order.id + ' saved - now send it on WhatsApp.');
+          }
+        });
       });
     });
 

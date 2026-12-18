@@ -9,5 +9,28 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20.11.1
+      - key: NODE_ENV
+        value: production
       - key: ADMIN_TOKEN
         sync: false
+      # instant order push — fill any you use (see NOTIFICATIONS.md)
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: CALLMEBOT_PHONE
+        sync: false
+      - key: CALLMEBOT_APIKEY
+        sync: false
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: NOTIFY_WEBHOOK_URL
+        sync: false
+    # Free plan disk is ephemeral: orders survive normal restarts only while the
+    # instance lives, and are lost on every deploy. For a real shop upgrade the
+    # plan to "starter" and uncomment this block + the DATA_DIR var:
+    # envVars: add  - key: DATA_DIR   value: /var/data
+    # disk:
+    #   name: stride-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

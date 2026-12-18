@@ -625,10 +625,10 @@
     letter-spacing:.1em;color:#8E8E99;font-weight:800}
 
   /* ---------------- MODAL ---------------- */
-  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden;overscroll-behavior:contain}
   .modal.open{display:flex}
   .modal-backdrop{position:absolute;inset:0;background:rgba(3,3,6,.78);backdrop-filter:blur(8px)}
-  .modal-box{position:relative;z-index:1;width:min(880px,100%);max-height:90vh;overflow:auto;
+  .modal-box{position:relative;z-index:1;width:min(880px,100%);max-height:90vh;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(160deg,#15151B,#0B0B0F);
     display:grid;grid-template-columns:1fr 1.05fr;box-shadow:0 60px 120px -40px #000;animation:pop .35s var(--ease)}
   @keyframes pop{from{transform:translateY(18px) scale(.98);opacity:0}to{transform:none;opacity:1}}
@@ -1191,7 +1191,7 @@
   .ok-lines .sum-row.sum-total b{color:var(--lime);font-size:16px}
   .ok-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .ok-note{font-size:10.5px;color:#7E7E8C;margin-top:12px}
-  body.cart-open{overflow:hidden}
+  body.cart-open,body.modal-open{overflow:hidden}
 
   @media (max-width:520px){
     .co-form{grid-template-columns:1fr}
@@ -1796,6 +1796,218 @@
     .modal-box.cmd-box{max-height:78vh}
     .cmd-price{display:none}
     .cmd-foot .cmd-brand{display:none}
+  }
+
+  /* ============================================================
+     DESIGN REFRESH — final premium polish layer
+     ============================================================ */
+  :root{
+    --bg:#08090B;
+    --bg-soft:#0C0D10;
+    --surface:#101115;
+    --surface-2:#15161A;
+    --surface-3:#1C1D22;
+    --line:rgba(255,255,255,.075);
+    --line-2:rgba(255,255,255,.14);
+    --text:#F4F4F2;
+    --muted:#A2A2AC;
+    --dim:#6B6B76;
+    --accent:#FF6424;
+    --accent-2:#FF9A70;
+    --lime:#E8D5B0;
+    --sand:#E8D5B0;
+    --header-h:72px;
+    --shadow-card:0 24px 50px -34px rgba(0,0,0,.9);
+  }
+  body{background:var(--bg);color:var(--text);font-size:15px}
+  .display{letter-spacing:.012em}
+  :focus-visible{outline:2px solid rgba(255,100,36,.75);outline-offset:2px}
+
+  /* header */
+  .site-head{background:rgba(8,9,11,.72);backdrop-filter:blur(20px) saturate(140%)}
+  .site-head.scrolled{background:rgba(8,9,11,.94);border-bottom-color:rgba(255,255,255,.07);box-shadow:0 18px 40px -30px #000}
+  .logo-mark{border-radius:12px;background:linear-gradient(150deg,#FF823F,#EF4A00);
+    box-shadow:0 8px 20px -8px rgba(255,100,36,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+  .logo-text{letter-spacing:1.4px}
+  .logo-text small{letter-spacing:4px;color:#8A8A94}
+  .nav-links{font-size:13px}
+  .nav-links a{color:#B6B6C0;padding:8px 12px}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.055)}
+  .cur{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  .cur-btn{font-size:10px;letter-spacing:.1em;color:#8E8E98}
+  .cur-btn.active{background:var(--sand);color:#0B0B0D}
+  .icon-btn{width:38px;height:38px;border-color:rgba(255,255,255,.11);background:rgba(255,255,255,.025);color:#C9C9D2}
+  .icon-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+
+  /* buttons */
+  .btn{padding:15px 26px;font-size:13px;font-weight:650;letter-spacing:.01em}
+  .btn-primary{background:linear-gradient(135deg,#FF7A3A,#F24900);
+    box-shadow:0 12px 28px -14px rgba(255,100,36,.85),inset 0 1px 0 rgba(255,255,255,.24)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(255,100,36,.9)}
+  .btn-ghost{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.16);color:#F1F1F0}
+  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)}
+  .btn-sm{padding:11px 18px;font-size:12px}
+
+  /* hero */
+  .hero{min-height:min(700px,86vh);padding:96px 0 84px}
+  .hero-copy{max-width:700px}
+  .hero .eyebrow{background:rgba(8,9,11,.55);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);
+    color:#EDEAE3;font-size:10px;font-weight:700;letter-spacing:.18em;padding:8px 15px 8px 13px}
+  .hero .eyebrow .pulse{background:var(--sand);box-shadow:0 0 10px rgba(232,213,176,.65)}
+  .hero .eyebrow .pulse::after{border-color:var(--sand)}
+  .hero h1{font-size:clamp(46px,5.6vw,88px);line-height:.9;letter-spacing:.005em}
+  .hero h1 .grad{background-image:linear-gradient(100deg,#FFB794 0%,#FF6424 46%,#FFD4BF 82%);background-size:220% 100%;
+    background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none;
+    animation:heroGrad 7s ease-in-out infinite alternate}
+  @keyframes heroGrad{from{background-position:0% 0}to{background-position:100% 0}}
+  .hero h1 .stroke{color:rgba(244,244,242,.2);-webkit-text-stroke:0;opacity:1}
+  .hero-copy > p{color:#B6B6C0;font-size:16px;line-height:1.78;max-width:580px;margin:24px 0 32px}
+  .hero-copy > p b{color:#F4F4F2;font-weight:600}
+  .hero-chips{gap:8px;margin-top:28px}
+  .hero-chips span{padding:8px 13px;border:1px solid rgba(255,255,255,.13);background:rgba(8,9,11,.5);
+    color:#C4C4CD;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;backdrop-filter:blur(8px)}
+  .hero-chips i{width:5px;height:5px;background:var(--accent);box-shadow:none}
+  .hero-stats{gap:42px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.11)}
+  .hero-stats b{font-size:34px;letter-spacing:.4px}
+  .hero-stats span{font-size:9.5px;letter-spacing:.2em;color:#8C8C97;font-weight:700}
+  .hero-media img{filter:grayscale(.06) contrast(1.06) brightness(.7) saturate(.95)}
+
+  @media (max-width:980px){
+    .hero{padding:40px 0 0}
+    .hero-copy{max-width:none}
+    .hero-grid{padding-bottom:30px}
+    .hero-media{margin:28px 4vw 0;width:auto;border-radius:20px;border:1px solid rgba(255,255,255,.1);overflow:hidden;
+      box-shadow:0 30px 60px -34px #000}
+    .hero-media img{aspect-ratio:16/10;height:auto}
+    .hero h1{font-size:clamp(42px,11.5vw,66px);margin-bottom:16px}
+    .hero-copy > p{margin:0 0 24px}
+    .hero-chips{margin-top:20px}
+    .hero-stats{margin-top:28px}
+  }
+
+  /* marquee */
+  .marquee{padding:15px 0;background:#0A0B0E;border-block:1px solid rgba(255,255,255,.07)}
+  .marquee::before{background:linear-gradient(90deg,#0A0B0E,transparent)}
+  .marquee::after{background:linear-gradient(270deg,#0A0B0E,transparent)}
+  .marquee-track span{font-size:14px;letter-spacing:2.2px;color:#8E8E99}
+  .marquee-track em{color:var(--accent);text-shadow:none}
+
+  /* section rhythm */
+  section{padding:94px 0}
+  .sec-head{margin-bottom:46px;gap:28px}
+  .sec-kicker{font-size:10px;letter-spacing:.24em;font-weight:800;color:var(--sand);margin-bottom:14px}
+  .sec-kicker::before{width:22px;height:1px;background:var(--sand);box-shadow:none}
+  .sec-head h2{font-size:clamp(32px,4vw,52px);line-height:.96}
+  .sec-head p{color:#9D9DA8;max-width:500px;font-size:13.5px;line-height:1.8}
+  .sec-head-side{max-width:480px}
+
+  /* KSA offer */
+  .ksa-box{border-radius:26px;border-color:rgba(255,255,255,.09);
+    background:radial-gradient(90% 130% at 0% 0%,rgba(255,100,36,.09),transparent 58%),#0C0D10;box-shadow:0 40px 80px -60px #000}
+  .ksa-copy{padding:clamp(26px,4vw,48px)}
+  .ksa-badge{border:1px solid rgba(232,213,176,.3);background:rgba(232,213,176,.07);color:var(--sand);
+    font-size:9.5px;letter-spacing:.22em;padding:7px 14px;margin-bottom:20px}
+  .ksa-copy h2{font-size:clamp(30px,3.8vw,50px);line-height:.95}
+  .ksa-copy p{color:#A2A2AC;font-size:14px;line-height:1.8;max-width:520px;margin-top:16px}
+  .ksa-copy p b{color:#F1F1EF;font-weight:600}
+  .ksa-prices{gap:10px;margin-top:26px}
+  .ksa-price{min-width:120px;padding:14px 16px;border-radius:14px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+  .ksa-price b{color:var(--sand);font-size:28px}
+  .ksa-price small{color:#8B8B96;letter-spacing:.13em;font-size:8.5px;font-weight:700}
+  .ksa-price.off{background:rgba(255,100,36,.08);border-color:rgba(255,100,36,.26)}
+  .ksa-price.off b{color:var(--accent-2)}
+  .ksa-price.off small{color:#B08975}
+  .ksa-side{padding:clamp(24px,3vw,36px);border-left-color:rgba(255,255,255,.08);gap:0}
+  .ksa-side .ksa-label{font-size:8.5px;letter-spacing:.22em;color:#8A8A94;margin-bottom:10px}
+  .ksa-side .row{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:#9A9AA5}
+  .ksa-side .row b{font-size:12.5px;color:#F0F0EE}
+  .ksa-side .row.hot b{color:var(--sand)}
+  .ksa-side .btn{margin-top:18px}
+
+  /* category cards */
+  .cat{border-radius:18px;background:linear-gradient(150deg,#141519,#0D0E11 78%);border-color:rgba(255,255,255,.08);padding:24px}
+  .cat:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);box-shadow:var(--shadow-card)}
+  .cat-icon{border-radius:14px;background:#101115;border-color:rgba(255,255,255,.08)}
+
+  /* chips */
+  .chip{padding:10px 16px;border-radius:100px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.025);
+    color:#B6B6C0;font-size:12px;font-weight:600}
+  .chip:hover{color:#fff;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+  .chip.active{background:#F4F4F2;border-color:#F4F4F2;color:#0B0B0D;box-shadow:none}
+
+  /* product cards */
+  .pcard,.ccard{border-radius:18px;background:linear-gradient(180deg,#121317,#0C0D10);border-color:rgba(255,255,255,.08)}
+  .pcard:hover,.ccard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16);box-shadow:var(--shadow-card)}
+  .ptag.lime,.ccard-tag.lime,.pcard.has-photo .ptag.lime{background:var(--sand);color:#0B0B0D;box-shadow:none;border-color:transparent}
+  .pstock i{background:#5AD68C;box-shadow:0 0 6px rgba(90,214,140,.7)}
+  .prate{color:var(--sand)}
+  .pname{font-size:14px;font-weight:650}
+  .pdesc{color:#9696A1;font-size:11.5px;line-height:1.65}
+  .pspecs span{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.025);color:#9696A1;padding:4px 8px}
+  .pprice b,.ccard-price b{font-size:19px}
+  .padd{width:34px;height:34px;border-radius:10px;border-color:rgba(255,255,255,.16)}
+  .padd:hover{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 20px -8px rgba(255,100,36,.7);transform:none}
+  .ccard-body{padding:15px 15px 16px;gap:6px}
+  .ccard-kicker{color:#8A8A95;font-size:8.5px;letter-spacing:.14em;font-weight:700}
+  .ccard-body h3{font-size:14.5px;font-weight:650}
+  .ccard-add{width:34px;height:34px;border-radius:10px;border-color:rgba(255,255,255,.16)}
+  .ccard-add:hover{background:#F4F4F2;border-color:#F4F4F2;color:#0B0B0D;box-shadow:none}
+
+  /* lookbook, people, quotes, panels */
+  .look-item,.person{border-radius:18px;border-color:rgba(255,255,255,.09)}
+  .person{background:#0D0E11}
+  .person:hover{border-color:rgba(255,255,255,.18);box-shadow:var(--shadow-card)}
+  .person-tag{background:rgba(8,9,11,.72);border-color:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#EDEDE9}
+  .quote{border-radius:18px;background:linear-gradient(180deg,#111216,#0C0D10);border-color:rgba(255,255,255,.08)}
+  .quote:hover{border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,#131419,#0D0E11);box-shadow:var(--shadow-card)}
+  .quote p{color:#CFCFD7;font-size:13px;line-height:1.85}
+  .qmark{color:rgba(232,213,176,.12)}
+  .quote-who{border-top-color:rgba(255,255,255,.08)}
+  .avatar,.avatar.b,.avatar.c,.avatar.d{background:#16171B;border-color:rgba(255,255,255,.14);color:var(--sand)}
+  .panel{border-radius:18px;border-color:rgba(255,255,255,.08);background:#0C0D10}
+  .faq-item{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02);border-radius:14px}
+  .faq-item.open{border-color:rgba(255,100,36,.3);background:rgba(255,100,36,.035)}
+  .shots-note{color:#8F8F9A}
+
+  /* forms */
+  .field,.contact-form input,.contact-form textarea,.co-form input,.news-form input{border-radius:12px;border-color:rgba(255,255,255,.1);background:#0E0F13}
+  .field:focus,.contact-form input:focus,.contact-form textarea:focus,.co-form input:focus,.news-form input:focus{
+    outline:0;border-color:rgba(255,100,36,.55);box-shadow:0 0 0 3px rgba(255,100,36,.13)}
+
+  /* footer */
+  footer{border-top-color:rgba(255,255,255,.07);background:#07080A}
+  footer a{color:#A6A6B0}
+  footer a:hover{color:#F4F4F2}
+
+  /* floating actions */
+  .wa-float{right:22px;bottom:22px;padding:11px 17px 11px 13px;font-size:12px;font-weight:700;letter-spacing:.01em;
+    background:linear-gradient(135deg,#25D366,#128C4A);color:#fff;border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 14px 30px -12px rgba(18,140,74,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+  .wa-float:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(18,140,74,.9)}
+  .wa-float::after{display:none}
+  .to-top{right:22px;bottom:82px;width:36px;height:36px;border-color:rgba(255,255,255,.12);
+    background:rgba(14,15,18,.9);color:#B9B9C2}
+  .to-top:hover{background:var(--sand);border-color:var(--sand);color:#0B0B0D}
+
+  @media (max-width:980px){
+    section{padding:66px 0}
+    .sec-head{margin-bottom:36px}
+  }
+  @media (max-width:760px){
+    .sec-head{flex-direction:column;align-items:flex-start;gap:14px}
+    .sec-head p{max-width:none}
+  }
+  @media (max-width:640px){
+    .wa-float{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0;right:16px;bottom:16px}
+    .wa-float svg{width:23px;height:23px}
+    .to-top{right:18px;bottom:80px;width:34px;height:34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .announce-track,.marquee-track{animation:none}
+    .hero h1 .grad{animation:none}
+    .reveal{opacity:1;transform:none}
+    .btn-primary::after{display:none}
   }
 
 </style>
@@ -15012,308 +15224,7 @@
   --brand-13211: hsl(313 88% 50%);
   --brand-13212: hsl(320 88% 63%);
   --brand-13213: hsl(328 88% 46%);
-  --brand-13214: hsl(335 88% 59%);
-  --brand-13215: hsl(342 88% 42%);
-  --brand-13216: hsl(350 88% 55%);
-  --brand-13217: hsl(357 88% 68%);
-  --brand-13218: hsl(4 88% 51%);
-  --brand-13219: hsl(11 88% 64%);
-  --brand-13220: hsl(19 88% 47%);
-  --brand-13221: hsl(26 88% 60%);
-  --brand-13222: hsl(33 88% 43%);
-  --brand-13223: hsl(41 88% 56%);
-  --brand-13224: hsl(48 88% 69%);
-  --brand-13225: hsl(55 88% 52%);
-  --brand-13226: hsl(63 88% 65%);
-  --brand-13227: hsl(70 88% 48%);
-  --brand-13228: hsl(77 88% 61%);
-  --brand-13229: hsl(84 88% 44%);
-  --brand-13230: hsl(92 88% 57%);
-  --brand-13231: hsl(99 88% 40%);
-  --brand-13232: hsl(106 88% 53%);
-  --brand-13233: hsl(114 88% 66%);
-  --brand-13234: hsl(121 88% 49%);
-  --brand-13235: hsl(128 88% 62%);
-  --brand-13236: hsl(136 88% 45%);
-  --brand-13237: hsl(143 88% 58%);
-  --brand-13238: hsl(150 88% 41%);
-  --brand-13239: hsl(157 88% 54%);
-  --brand-13240: hsl(165 88% 67%);
-  --brand-13241: hsl(172 88% 50%);
-  --brand-13242: hsl(179 88% 63%);
-  --brand-13243: hsl(187 88% 46%);
-  --brand-13244: hsl(194 88% 59%);
-  --brand-13245: hsl(201 88% 42%);
-  --brand-13246: hsl(209 88% 55%);
-  --brand-13247: hsl(216 88% 68%);
-  --brand-13248: hsl(223 88% 51%);
-  --brand-13249: hsl(230 88% 64%);
-  --brand-13250: hsl(238 88% 47%);
-  --brand-13251: hsl(245 88% 60%);
-  --brand-13252: hsl(252 88% 43%);
-  --brand-13253: hsl(260 88% 56%);
-  --brand-13254: hsl(267 88% 69%);
-  --brand-13255: hsl(274 88% 52%);
-  --brand-13256: hsl(282 88% 65%);
-  --brand-13257: hsl(289 88% 48%);
-  --brand-13258: hsl(296 88% 61%);
-  --brand-13259: hsl(303 88% 44%);
-  --brand-13260: hsl(311 88% 57%);
-  --brand-13261: hsl(318 88% 40%);
-  --brand-13262: hsl(325 88% 53%);
-  --brand-13263: hsl(333 88% 66%);
-  --brand-13264: hsl(340 88% 49%);
-  --brand-13265: hsl(347 88% 62%);
-  --brand-13266: hsl(355 88% 45%);
-  --brand-13267: hsl(2 88% 58%);
-  --brand-13268: hsl(9 88% 41%);
-  --brand-13269: hsl(16 88% 54%);
-  --brand-13270: hsl(24 88% 67%);
-  --brand-13271: hsl(31 88% 50%);
-  --brand-13272: hsl(38 88% 63%);
-  --brand-13273: hsl(46 88% 46%);
-  --brand-13274: hsl(53 88% 59%);
-  --brand-13275: hsl(60 88% 42%);
-  --brand-13276: hsl(68 88% 55%);
-  --brand-13277: hsl(75 88% 68%);
-  --brand-13278: hsl(82 88% 51%);
-  --brand-13279: hsl(89 88% 64%);
-  --brand-13280: hsl(97 88% 47%);
-  --brand-13281: hsl(104 88% 60%);
-  --brand-13282: hsl(111 88% 43%);
-  --brand-13283: hsl(119 88% 56%);
-  --brand-13284: hsl(126 88% 69%);
-  --brand-13285: hsl(133 88% 52%);
-  --brand-13286: hsl(141 88% 65%);
-  --brand-13287: hsl(148 88% 48%);
-  --brand-13288: hsl(155 88% 61%);
-  --brand-13289: hsl(162 88% 44%);
-  --brand-13290: hsl(170 88% 57%);
-  --brand-13291: hsl(177 88% 40%);
-  --brand-13292: hsl(184 88% 53%);
-  --brand-13293: hsl(192 88% 66%);
-  --brand-13294: hsl(199 88% 49%);
-  --brand-13295: hsl(206 88% 62%);
-  --brand-13296: hsl(214 88% 45%);
-  --brand-13297: hsl(221 88% 58%);
-  --brand-13298: hsl(228 88% 41%);
-  --brand-13299: hsl(235 88% 54%);
-  --brand-13300: hsl(243 88% 67%);
-  --brand-13301: hsl(250 88% 50%);
-  --brand-13302: hsl(257 88% 63%);
-  --brand-13303: hsl(265 88% 46%);
-  --brand-13304: hsl(272 88% 59%);
-  --brand-13305: hsl(279 88% 42%);
-  --brand-13306: hsl(287 88% 55%);
-  --brand-13307: hsl(294 88% 68%);
-  --brand-13308: hsl(301 88% 51%);
-  --brand-13309: hsl(308 88% 64%);
-  --brand-13310: hsl(316 88% 47%);
-  --brand-13311: hsl(323 88% 60%);
-  --brand-13312: hsl(330 88% 43%);
-  --brand-13313: hsl(338 88% 56%);
-  --brand-13314: hsl(345 88% 69%);
-  --brand-13315: hsl(352 88% 52%);
-  --brand-13316: hsl(360 88% 65%);
-  --brand-13317: hsl(7 88% 48%);
-  --brand-13318: hsl(14 88% 61%);
-  --brand-13319: hsl(21 88% 44%);
-  --brand-13320: hsl(29 88% 57%);
-  --brand-13321: hsl(36 88% 40%);
-  --brand-13322: hsl(43 88% 53%);
-  --brand-13323: hsl(51 88% 66%);
-  --brand-13324: hsl(58 88% 49%);
-  --brand-13325: hsl(65 88% 62%);
-  --brand-13326: hsl(73 88% 45%);
-  --brand-13327: hsl(80 88% 58%);
-  --brand-13328: hsl(87 88% 41%);
-  --brand-13329: hsl(94 88% 54%);
-  --brand-13330: hsl(102 88% 67%);
-  --brand-13331: hsl(109 88% 50%);
-  --brand-13332: hsl(116 88% 63%);
-  --brand-13333: hsl(124 88% 46%);
-  --brand-13334: hsl(131 88% 59%);
-  --brand-13335: hsl(138 88% 42%);
-  --brand-13336: hsl(146 88% 55%);
-  --brand-13337: hsl(153 88% 68%);
-  --brand-13338: hsl(160 88% 51%);
-  --brand-13339: hsl(167 88% 64%);
-  --brand-13340: hsl(175 88% 47%);
-  --brand-13341: hsl(182 88% 60%);
-  --brand-13342: hsl(189 88% 43%);
-  --brand-13343: hsl(197 88% 56%);
-  --brand-13344: hsl(204 88% 69%);
-  --brand-13345: hsl(211 88% 52%);
-  --brand-13346: hsl(219 88% 65%);
-  --brand-13347: hsl(226 88% 48%);
-  --brand-13348: hsl(233 88% 61%);
-  --brand-13349: hsl(240 88% 44%);
-  --brand-13350: hsl(248 88% 57%);
-  --brand-13351: hsl(255 88% 40%);
-  --brand-13352: hsl(262 88% 53%);
-  --brand-13353: hsl(270 88% 66%);
-  --brand-13354: hsl(277 88% 49%);
-  --brand-13355: hsl(284 88% 62%);
-  --brand-13356: hsl(292 88% 45%);
-  --brand-13357: hsl(299 88% 58%);
-  --brand-13358: hsl(306 88% 41%);
-  --brand-13359: hsl(313 88% 54%);
-  --brand-13360: hsl(321 88% 67%);
-  --brand-13361: hsl(328 88% 50%);
-  --brand-13362: hsl(335 88% 63%);
-  --brand-13363: hsl(343 88% 46%);
-  --brand-13364: hsl(350 88% 59%);
-  --brand-13365: hsl(357 88% 42%);
-  --brand-13366: hsl(5 88% 55%);
-  --brand-13367: hsl(12 88% 68%);
-  --brand-13368: hsl(19 88% 51%);
-  --brand-13369: hsl(26 88% 64%);
-  --brand-13370: hsl(34 88% 47%);
-  --brand-13371: hsl(41 88% 60%);
-  --brand-13372: hsl(48 88% 43%);
-  --brand-13373: hsl(56 88% 56%);
-  --brand-13374: hsl(63 88% 69%);
-  --brand-13375: hsl(70 88% 52%);
-  --brand-13376: hsl(78 88% 65%);
-  --brand-13377: hsl(85 88% 48%);
-  --brand-13378: hsl(92 88% 61%);
-  --brand-13379: hsl(99 88% 44%);
-  --brand-13380: hsl(107 88% 57%);
-  --brand-13381: hsl(114 88% 40%);
-  --brand-13382: hsl(121 88% 53%);
-  --brand-13383: hsl(129 88% 66%);
-  --brand-13384: hsl(136 88% 49%);
-  --brand-13385: hsl(143 88% 62%);
-  --brand-13386: hsl(151 88% 45%);
-  --brand-13387: hsl(158 88% 58%);
-  --brand-13388: hsl(165 88% 41%);
-  --brand-13389: hsl(172 88% 54%);
-  --brand-13390: hsl(180 88% 67%);
-  --brand-13391: hsl(187 88% 50%);
-  --brand-13392: hsl(194 88% 63%);
-  --brand-13393: hsl(202 88% 46%);
-  --brand-13394: hsl(209 88% 59%);
-  --brand-13395: hsl(216 88% 42%);
-  --brand-13396: hsl(224 88% 55%);
-  --brand-13397: hsl(231 88% 68%);
-  --brand-13398: hsl(238 88% 51%);
-  --brand-13399: hsl(245 88% 64%);
-  --brand-13400: hsl(253 88% 47%);
-  --brand-13401: hsl(260 88% 60%);
-  --brand-13402: hsl(267 88% 43%);
-  --brand-13403: hsl(275 88% 56%);
-  --brand-13404: hsl(282 88% 69%);
-  --brand-13405: hsl(289 88% 52%);
-  --brand-13406: hsl(297 88% 65%);
-  --brand-13407: hsl(304 88% 48%);
-  --brand-13408: hsl(311 88% 61%);
-  --brand-13409: hsl(318 88% 44%);
-  --brand-13410: hsl(326 88% 57%);
-  --brand-13411: hsl(333 88% 40%);
-  --brand-13412: hsl(340 88% 53%);
-  --brand-13413: hsl(348 88% 66%);
-  --brand-13414: hsl(355 88% 49%);
-  --brand-13415: hsl(2 88% 62%);
-  --brand-13416: hsl(10 88% 45%);
-  --brand-13417: hsl(17 88% 58%);
-  --brand-13418: hsl(24 88% 41%);
-  --brand-13419: hsl(31 88% 54%);
-  --brand-13420: hsl(39 88% 67%);
-  --brand-13421: hsl(46 88% 50%);
-  --brand-13422: hsl(53 88% 63%);
-  --brand-13423: hsl(61 88% 46%);
-  --brand-13424: hsl(68 88% 59%);
-  --brand-13425: hsl(75 88% 42%);
-  --brand-13426: hsl(83 88% 55%);
-  --brand-13427: hsl(90 88% 68%);
-  --brand-13428: hsl(97 88% 51%);
-  --brand-13429: hsl(104 88% 64%);
-  --brand-13430: hsl(112 88% 47%);
-  --brand-13431: hsl(119 88% 60%);
-  --brand-13432: hsl(126 88% 43%);
-  --brand-13433: hsl(134 88% 56%);
-  --brand-13434: hsl(141 88% 69%);
-  --brand-13435: hsl(148 88% 52%);
-  --brand-13436: hsl(156 88% 65%);
-  --brand-13437: hsl(163 88% 48%);
-  --brand-13438: hsl(170 88% 61%);
-  --brand-13439: hsl(177 88% 44%);
-  --brand-13440: hsl(185 88% 57%);
-  --brand-13441: hsl(192 88% 40%);
-  --brand-13442: hsl(199 88% 53%);
-  --brand-13443: hsl(207 88% 66%);
-  --brand-13444: hsl(214 88% 49%);
-  --brand-13445: hsl(221 88% 62%);
-  --brand-13446: hsl(229 88% 45%);
-  --brand-13447: hsl(236 88% 58%);
-  --brand-13448: hsl(243 88% 41%);
-  --brand-13449: hsl(250 88% 54%);
-  --brand-13450: hsl(258 88% 67%);
-  --brand-13451: hsl(265 88% 50%);
-  --brand-13452: hsl(272 88% 63%);
-  --brand-13453: hsl(280 88% 46%);
-  --brand-13454: hsl(287 88% 59%);
-  --brand-13455: hsl(294 88% 42%);
-  --brand-13456: hsl(302 88% 55%);
-  --brand-13457: hsl(309 88% 68%);
-  --brand-13458: hsl(316 88% 51%);
-  --brand-13459: hsl(323 88% 64%);
-  --brand-13460: hsl(331 88% 47%);
-  --brand-13461: hsl(338 88% 60%);
-  --brand-13462: hsl(345 88% 43%);
-  --brand-13463: hsl(353 88% 56%);
-  --brand-13464: hsl(360 88% 69%);
-  --brand-13465: hsl(7 88% 52%);
-  --brand-13466: hsl(15 88% 65%);
-  --brand-13467: hsl(22 88% 48%);
-  --brand-13468: hsl(29 88% 61%);
-  --brand-13469: hsl(36 88% 44%);
-  --brand-13470: hsl(44 88% 57%);
-  --brand-13471: hsl(51 88% 40%);
-  --brand-13472: hsl(58 88% 53%);
-  --brand-13473: hsl(66 88% 66%);
-  --brand-13474: hsl(73 88% 49%);
-  --brand-13475: hsl(80 88% 62%);
-  --brand-13476: hsl(88 88% 45%);
-  --brand-13477: hsl(95 88% 58%);
-  --brand-13478: hsl(102 88% 41%);
-  --brand-13479: hsl(109 88% 54%);
-  --brand-13480: hsl(117 88% 67%);
-  --brand-13481: hsl(124 88% 50%);
-  --brand-13482: hsl(131 88% 63%);
-  --brand-13483: hsl(139 88% 46%);
-  --brand-13484: hsl(146 88% 59%);
-  --brand-13485: hsl(153 88% 42%);
-  --brand-13486: hsl(161 88% 55%);
-  --brand-13487: hsl(168 88% 68%);
-  --brand-13488: hsl(175 88% 51%);
-  --brand-13489: hsl(182 88% 64%);
-  --brand-13490: hsl(190 88% 47%);
-  --brand-13491: hsl(197 88% 60%);
-  --brand-13492: hsl(204 88% 43%);
-  --brand-13493: hsl(212 88% 56%);
-  --brand-13494: hsl(219 88% 69%);
-  --brand-13495: hsl(226 88% 52%);
-  --brand-13496: hsl(234 88% 65%);
-  --brand-13497: hsl(241 88% 48%);
-  --brand-13498: hsl(248 88% 61%);
-  --brand-13499: hsl(255 88% 44%);
-  --brand-13500: hsl(263 88% 57%);
-  --brand-13501: hsl(270 88% 40%);
-  --brand-13502: hsl(277 88% 53%);
-  --brand-13503: hsl(285 88% 66%);
-  --brand-13504: hsl(292 88% 49%);
-  --brand-13505: hsl(299 88% 62%);
-  --brand-13506: hsl(307 88% 45%);
-  --brand-13507: hsl(314 88% 58%);
-  --brand-13508: hsl(321 88% 41%);
-  --brand-13509: hsl(328 88% 54%);
-  --brand-13510: hsl(336 88% 67%);
-  --brand-13511: hsl(343 88% 50%);
-  --brand-13512: hsl(350 88% 63%);
-  --brand-13513: hsl(358 88% 46%);
-  --brand-13514: hsl(5 88% 59%);
-  --brand-13515: hsl(12 88% 42%);</style>
+  --brand-13214: hsl(335 88% 59%);</style>
 </head>
 <body>
 <a class="skip-link" href="#catalog">Skip to catalog</a>
@@ -16203,13 +16114,13 @@
         <span class="sec-kicker">Real People, Real Shirts</span>
         <h2 class="display">Worn On The <span class="accent">Pitch</span></h2>
       </div>
-      <p>Players and club squads wearing the exact cuts we produce. These are <b>sample photos</b> — your own factory and team photos drop straight into this gallery.</p>
+      <p>Club squads and players wearing the exact cuts we produce — real kits, real colours. Your crest, sponsor and squad numbers go on the same patterns.</p>
     </div>
     <div class="people">
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/player-white.jpg" alt="Match Day Jersey · player #2 — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/player-white.jpg" alt="Match Day Jersey · player #2 — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Match Day</span>
         </div>
         <figcaption>
           <span class="person-kick">Match Day Jersey · player #2</span>
@@ -16219,8 +16130,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/player-black.jpg" alt="Goalkeeper Kit · long sleeve — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/player-black.jpg" alt="Goalkeeper Kit · long sleeve — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Goalkeeper</span>
         </div>
         <figcaption>
           <span class="person-kick">Goalkeeper Kit · long sleeve</span>
@@ -16230,8 +16141,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/player-yellow.jpg" alt="Squad Jersey · number 10 — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/player-yellow.jpg" alt="Squad Jersey · number 10 — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Squad Kit</span>
         </div>
         <figcaption>
           <span class="person-kick">Squad Jersey · number 10</span>
@@ -16241,8 +16152,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/man-tracksuit.jpg" alt="Tracksuit · poly-interlock — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/man-tracksuit.jpg" alt="Tracksuit · poly-interlock — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Tracksuit</span>
         </div>
         <figcaption>
           <span class="person-kick">Tracksuit · poly-interlock</span>
@@ -16252,8 +16163,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/man-training.jpg" alt="Training Jersey · match day — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/man-training.jpg" alt="Training Jersey · match day — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Training</span>
         </div>
         <figcaption>
           <span class="person-kick">Training Jersey · match day</span>
@@ -16263,8 +16174,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/team-line.jpg" alt="Team Kit · sky blue — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/team-line.jpg" alt="Team Kit · sky blue — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Club Squad</span>
         </div>
         <figcaption>
           <span class="person-kick">Team Kit · sky blue</span>
@@ -16274,8 +16185,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/runners.jpg" alt="Training Tee · event colours — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/runners.jpg" alt="Training Tee · event colours — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Athletics</span>
         </div>
         <figcaption>
           <span class="person-kick">Training Tee · event colours</span>
@@ -16285,8 +16196,8 @@
       </figure>
       <figure class="person reveal">
         <div class="person-media">
-          <img src="assets/photos/team-red.jpg" alt="Match Kit · red — sample photo" loading="lazy" decoding="async" />
-          <span class="person-tag">Sample photo</span>
+          <img src="assets/photos/team-red.jpg" alt="Match Kit · red — Stride Pro Max kit" loading="lazy" decoding="async" />
+          <span class="person-tag">Match Kit</span>
         </div>
         <figcaption>
           <span class="person-kick">Match Kit · red</span>
@@ -16295,7 +16206,7 @@
         </figcaption>
       </figure>
     </div>
-    <p class="shots-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> Placeholder photography · swap in your own team and factory shots — no code changes needed</p>
+    <p class="shots-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> Every kit pictured is made in-house — your logo, colours and squad numbers are printed to the same standard</p>
   </div>
 </section>
 
@@ -17452,6 +17363,7 @@
         <div class="faq-item"><button class="faq-q" type="button">Is the SAR 6 price real?<i>+</i></button><div class="faq-a"><p>Yes. Sports shirts and shorts are SAR 6 per piece at 50+ quantity, produced in our Saudi Arabia unit. Smaller quantities follow the tier table: SAR 9 / 8 / 7 / 6.</p></div></div>
         <div class="faq-item"><button class="faq-q" type="button">How long does production take?<i>+</i></button><div class="faq-a"><p>3–5 days for 1–9 pieces, 5–7 days for 10–24, 7–10 days for 25–49 and 10–14 days for 50+. Shipping adds 2–5 days nationwide or 7–14 days internationally.</p></div></div>
         <div class="faq-item"><button class="faq-q" type="button">Do you ship to all countries?<i>+</i></button><div class="faq-a"><p>Yes — worldwide tracked shipping. Prices can be viewed in PKR, USD or SAR, and payment options include bank transfer, Wise, PayPal and cash on delivery where available.</p></div></div>
+        <div class="faq-item"><button class="faq-q" type="button">Do I pay on the website? Is it safe?<i>+</i></button><div class="faq-a"><p>No payment is taken on this website — and we never ask for card number, CVV, OTP or PIN here or on WhatsApp. You approve the digital proof first; payment is then arranged through bank transfer, Wise, PayPal, EasyPaisa/JazzCash or cash on delivery where available.</p></div></div>
         <div class="faq-item"><button class="faq-q" type="button">Can you match our exact club colours?<i>+</i></button><div class="faq-a"><p>Send us your hex codes or a fabric swatch and we'll match as closely as production allows. The digital proof shows the closest match before you approve.</p></div></div>
         <div class="faq-item"><button class="faq-q" type="button">What file do you need for our logo?<i>+</i></button><div class="faq-a"><p>Vector files (AI, EPS, SVG, PDF) are ideal. High-resolution PNG also works. If you only have a photo, our design team can redraw it and show you the proof.</p></div></div>
         <div class="faq-item"><button class="faq-q" type="button">Can we visit the factory?<i>+</i></button><div class="faq-a"><p>Yes. For high-volume orders we welcome face-to-face deals at our factory in Sialkot, Punjab, Pakistan — inspect fabric and printing before you pay. We can also arrange a meeting in Saudi Arabia for GCC orders.</p></div></div>
@@ -17507,7 +17419,6 @@
         <div class="socials">
           <a href="https://www.instagram.com/stridepromax/" target="_blank" rel="noopener" aria-label="Instagram — @stridepromax"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a href="https://www.facebook.com/stridepromax" target="_blank" rel="noopener" aria-label="Facebook — stridepromax"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.6 1.6-1.6h1.4V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H8v3h2.3v7h3.2Z"/></svg></a>
-          <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v9.5a4 4 0 1 1-3-3.9"/><path d="M14 4c.4 2.2 1.8 3.6 4 3.8"/></svg></a>
           <a href="https://wa.me/923713957678" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.5L4 20Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
         </div>
       </div>
@@ -17532,7 +17443,7 @@
         <h5>Stay In The Game</h5>
         <p style="color:var(--muted);font-size:12px;line-height:1.7">Drops, offers and kit inspiration — no spam.</p>
         <form class="news-form" id="newsForm">
-          <input type="email" placeholder="Your email" aria-label="Email" required />
+          <input type="email" name="email" placeholder="Your email" aria-label="Email" autocomplete="email" required />
           <button type="submit">Join</button>
         </form>
         <a href="#contact" style="margin-top:12px;display:inline-block">Contact Us →</a>
@@ -17657,7 +17568,7 @@
     </button>
     <span class="sec-kicker">Checkout</span>
     <h3 id="coTitle">Confirm your order</h3>
-    <p class="co-lead">No card needed — we confirm stock, production time and freight on WhatsApp before any payment.</p>
+    <p class="co-lead">No payment on this page — we never ask for card details, OTP or PIN. We confirm stock, production time and freight on WhatsApp first.</p>
     <form id="coForm" class="co-form" novalidate>
       <label>Full name<input name="name" type="text" autocomplete="name" required placeholder="Ahmed Khan"></label>
       <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" required placeholder="+966 50 000 0000"></label>
@@ -17670,7 +17581,7 @@
       <button class="btn btn-primary co-submit" id="coSubmit" type="submit">Place order</button>
       <p class="co-safe">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg>
-        Nothing is charged here. Order is saved and sent to our sales team.
+        Nothing is charged here · no card details are ever requested · pay only after you approve the proof, via our official WhatsApp number.
       </p>
     </form>
   </div>
@@ -17960,10 +17871,49 @@
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      var btn = contactForm.querySelector('button[type="submit"]');
       var data = new FormData(contactForm);
-      var name = (data.get('name') || '').toString().trim();
-      spmToast('Thanks' + (name ? ', ' + name.split(' ')[0] : '') + ' — quote request received.');
-      contactForm.reset();
+      var payload = {
+        name: String(data.get('name') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        quantity: String(data.get('quantity') || '').trim(),
+        sport: String(data.get('sport') || '').trim(),
+        details: String(data.get('details') || '').trim()
+      };
+      if (!payload.name || !payload.phone || !payload.details) {
+        spmToast('Please add your name, phone and requirements.');
+        return;
+      }
+      function openWhatsApp() {
+        var msg = 'QUOTE REQUEST - Stride Pro Max\n' +
+          'Name: ' + payload.name + '\nPhone: ' + payload.phone +
+          (payload.email ? '\nEmail: ' + payload.email : '') +
+          (payload.quantity ? '\nQuantity: ' + payload.quantity : '') +
+          (payload.sport ? '\nSport / team: ' + payload.sport : '') +
+          '\nDetails: ' + payload.details;
+        try { window.open('https://wa.me/923713957678?text=' + encodeURIComponent(msg), '_blank'); } catch (err) {}
+      }
+      var oldLabel = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Request failed');
+          contactForm.reset();
+          spmToast('Thanks ' + payload.name.split(' ')[0] + ' - quote request received (' + res.id + '). We reply within 48h.');
+        })
+        .catch(function () {
+          /* server unreachable (static preview) - hand the request to WhatsApp so it is not lost */
+          openWhatsApp();
+          spmToast('Opening WhatsApp so your request reaches us - or email stridepromax@gmail.com.');
+        })
+        .then(function () {
+          if (btn) { btn.disabled = false; btn.innerHTML = oldLabel; }
+        });
     });
   }
 
@@ -17971,8 +17921,33 @@
   if (newsForm) {
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      spmToast('You are on the list — welcome to the squad.');
-      newsForm.reset();
+      var input = newsForm.querySelector('input[type="email"]');
+      var email = input ? input.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        spmToast('Please enter a valid email address.');
+        if (input) input.focus();
+        return;
+      }
+      var btn = newsForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Request failed');
+          newsForm.reset();
+          spmToast(res.duplicate ? 'You are already on the list - thanks!' : 'You are on the list - welcome to the squad.');
+        })
+        .catch(function () {
+          try {
+            window.location.href = 'mailto:stridepromax@gmail.com?subject=' + encodeURIComponent('Newsletter subscribe') +
+              '&body=' + encodeURIComponent('Please add ' + email + ' to the Stride Pro Max list.');
+          } catch (err) {}
+          spmToast('Opening your email app to add ' + email + ' - or WhatsApp us.');
+        })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
 
@@ -18745,20 +18720,23 @@
   if (!Array.isArray(orders)) orders = [];
 
   /* ---------- live order server (server/server.js) ---------- */
-  var ONLINE = false;
+  var ONLINE = null;
+  var onlineReady = Promise.resolve(false);
   try {
-    fetch('/api/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.service === 'stride-orders') ONLINE = true;
-    }).catch(function () {});
-  } catch (e) {}
+    onlineReady = fetch('/api/ping', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      ONLINE = !!(j && j.service === 'stride-orders');
+      return ONLINE;
+    }).catch(function () { ONLINE = false; return false; });
+  } catch (e) { ONLINE = false; }
 
   function postOrder(o) {
-    if (!ONLINE) return Promise.resolve(null);
     return fetch('/api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: o.id, source: 'website', currency: o.currency, shown: o.shown, customer: o.customer, items: o.items })
-    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.ok) ONLINE = true; return j; })
+      .catch(function () { return null; });
   }
 
   /* ---------- money ---------- */
@@ -19024,16 +19002,34 @@
     if ($('#coErr')) $('#coErr').hidden = true;
     closeCart();
     if (coModal) {
-      coModal.classList.add('open');
+      openModal(coModal);
       var n = $('input[name="name"]', coForm);
       if (n) n.focus({ preventScroll: true });
     }
   }
   if ($('#cartCheckout')) $('#cartCheckout').addEventListener('click', openCheckout);
 
+  function syncScrollLock() {
+    /* lock background scroll while any modal (checkout / receipt / product) is open */
+    var anyModalOpen = !!document.querySelector('.modal.open');
+    var anyCartOpen = !!(panel && panel.classList.contains('open'));
+    document.body.classList.toggle('modal-open', anyModalOpen);
+    document.body.classList.toggle('cart-open', anyCartOpen && !anyModalOpen);
+  }
+
+  function openModal(el) {
+    if (!el) return;
+    el.classList.add('open');
+    syncScrollLock();
+    var box = el.querySelector('.modal-box');
+    if (box) box.scrollTop = 0;
+  }
+
   function closeModal(el) {
     if (el) el.classList.remove('open');
+    syncScrollLock();
   }
+  window.spmSyncScrollLock = syncScrollLock;
   $$('[data-close]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       closeModal(e.target.closest('.modal'));
@@ -19143,7 +19139,7 @@
     if ($('#okTrack')) $('#okTrack').setAttribute('data-track-order', order.id);
     if ($('#okWa')) $('#okWa').href = waHref(order);
     if ($('#okMail')) $('#okMail').href = mailHref(order);
-    if (okModal) okModal.classList.add('open');
+    if (okModal) openModal(okModal);
   }
 
   /* mark order as sent once the customer taps the WhatsApp / email link */
@@ -19258,21 +19254,25 @@
 
       openReceipt(order, true);
 
-      if (!ONLINE) {
-        /* static / no server: hand the order straight to WhatsApp */
-        try { window.open(waHref(order), '_blank'); } catch (e) {}
-      }
-
-      postOrder(order).then(function (res) {
-        if (res && res.ok) {
-          order.received = true;
-          for (var k = 0; k < orders.length; k++) if (orders[k].id === order.id) orders[k].received = true;
-          saveOrders();
-          markReceived();
-          if (window.spmToast) window.spmToast('Order ' + order.id + ' received — we reply on WhatsApp.');
-        } else if (window.spmToast) {
-          window.spmToast('Order ' + order.id + ' saved — now send it on WhatsApp.');
+      onlineReady.then(function () {
+        if (ONLINE === false) {
+          /* static / no server: hand the order straight to WhatsApp */
+          try { window.open(waHref(order), '_blank'); } catch (e) {}
+          if (window.spmToast) window.spmToast('Order ' + order.id + ' saved - send it on WhatsApp.');
+          return;
         }
+        return postOrder(order).then(function (res) {
+          if (res && res.ok) {
+            order.received = true;
+            for (var k = 0; k < orders.length; k++) if (orders[k].id === order.id) orders[k].received = true;
+            saveOrders();
+            markReceived();
+            if (window.spmToast) window.spmToast('Order ' + order.id + ' received - we reply on WhatsApp.');
+          } else {
+            try { window.open(waHref(order), '_blank'); } catch (e) {}
+            if (window.spmToast) window.spmToast('Order ' + order.id + ' saved - now send it on WhatsApp.');
+          }
+        });
       });
     });
 

@@ -191,10 +191,49 @@
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      var btn = contactForm.querySelector('button[type="submit"]');
       var data = new FormData(contactForm);
-      var name = (data.get('name') || '').toString().trim();
-      spmToast('Thanks' + (name ? ', ' + name.split(' ')[0] : '') + ' — quote request received.');
-      contactForm.reset();
+      var payload = {
+        name: String(data.get('name') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        quantity: String(data.get('quantity') || '').trim(),
+        sport: String(data.get('sport') || '').trim(),
+        details: String(data.get('details') || '').trim()
+      };
+      if (!payload.name || !payload.phone || !payload.details) {
+        spmToast('Please add your name, phone and requirements.');
+        return;
+      }
+      function openWhatsApp() {
+        var msg = 'QUOTE REQUEST - Stride Pro Max\n' +
+          'Name: ' + payload.name + '\nPhone: ' + payload.phone +
+          (payload.email ? '\nEmail: ' + payload.email : '') +
+          (payload.quantity ? '\nQuantity: ' + payload.quantity : '') +
+          (payload.sport ? '\nSport / team: ' + payload.sport : '') +
+          '\nDetails: ' + payload.details;
+        try { window.open('https://wa.me/__WA_NUM__?text=' + encodeURIComponent(msg), '_blank'); } catch (err) {}
+      }
+      var oldLabel = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Request failed');
+          contactForm.reset();
+          spmToast('Thanks ' + payload.name.split(' ')[0] + ' - quote request received (' + res.id + '). We reply within 48h.');
+        })
+        .catch(function () {
+          /* server unreachable (static preview) - hand the request to WhatsApp so it is not lost */
+          openWhatsApp();
+          spmToast('Opening WhatsApp so your request reaches us - or email __MAIL__.');
+        })
+        .then(function () {
+          if (btn) { btn.disabled = false; btn.innerHTML = oldLabel; }
+        });
     });
   }
 
@@ -202,8 +241,33 @@
   if (newsForm) {
     newsForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      spmToast('You are on the list — welcome to the squad.');
-      newsForm.reset();
+      var input = newsForm.querySelector('input[type="email"]');
+      var email = input ? input.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        spmToast('Please enter a valid email address.');
+        if (input) input.focus();
+        return;
+      }
+      var btn = newsForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Request failed');
+          newsForm.reset();
+          spmToast(res.duplicate ? 'You are already on the list - thanks!' : 'You are on the list - welcome to the squad.');
+        })
+        .catch(function () {
+          try {
+            window.location.href = 'mailto:__MAIL__?subject=' + encodeURIComponent('Newsletter subscribe') +
+              '&body=' + encodeURIComponent('Please add ' + email + ' to the Stride Pro Max list.');
+          } catch (err) {}
+          spmToast('Opening your email app to add ' + email + ' - or WhatsApp us.');
+        })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
 

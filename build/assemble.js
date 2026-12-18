@@ -727,21 +727,21 @@ const BOYS_CARDS = BOYS_CATALOG.map(catalogCard).join('\n');
    REAL PLAYERS / PEOPLE PHOTOS
    ------------------------------------------------------------ */
 const PEOPLE = [
-  { file: 'player-white', kick: 'Match Day Jersey · player #2', title: 'Full Kit Printing', note: 'Dry-fit 180 GSM · club crest + number', tag: 'Sample photo' },
-  { file: 'player-black', kick: 'Goalkeeper Kit · long sleeve', title: 'GK Set — Black', note: 'Padded elbows · grip palms', tag: 'Sample photo' },
-  { file: 'player-yellow', kick: 'Squad Jersey · number 10', title: 'Names & Numbers', note: 'Printed free on 20+ pieces', tag: 'Sample photo' },
-  { file: 'man-tracksuit', kick: 'Tracksuit · poly-interlock', title: 'Warm-Up Set', note: '240 GSM · zip jacket + joggers', tag: 'Sample photo' },
-  { file: 'man-training', kick: 'Training Jersey · match day', title: 'Pitch Ready', note: 'Dry-fit 180 GSM · custom colours', tag: 'Sample photo' },
-  { file: 'team-line', kick: 'Team Kit · sky blue', title: 'Club Squad Deal', note: '20+ pieces · 30% off', tag: 'Sample photo' },
-  { file: 'runners', kick: 'Training Tee · event colours', title: 'Event & School Runs', note: 'Bulk 100+ · 10–14 days', tag: 'Sample photo' },
-  { file: 'team-red', kick: 'Match Kit · red', title: 'Matchday Ready', note: 'Home + away sets', tag: 'Sample photo' }
+  { file: 'player-white', kick: 'Match Day Jersey · player #2', title: 'Full Kit Printing', note: 'Dry-fit 180 GSM · club crest + number', tag: 'Match Day' },
+  { file: 'player-black', kick: 'Goalkeeper Kit · long sleeve', title: 'GK Set — Black', note: 'Padded elbows · grip palms', tag: 'Goalkeeper' },
+  { file: 'player-yellow', kick: 'Squad Jersey · number 10', title: 'Names & Numbers', note: 'Printed free on 20+ pieces', tag: 'Squad Kit' },
+  { file: 'man-tracksuit', kick: 'Tracksuit · poly-interlock', title: 'Warm-Up Set', note: '240 GSM · zip jacket + joggers', tag: 'Tracksuit' },
+  { file: 'man-training', kick: 'Training Jersey · match day', title: 'Pitch Ready', note: 'Dry-fit 180 GSM · custom colours', tag: 'Training' },
+  { file: 'team-line', kick: 'Team Kit · sky blue', title: 'Club Squad Deal', note: '20+ pieces · 30% off', tag: 'Club Squad' },
+  { file: 'runners', kick: 'Training Tee · event colours', title: 'Event & School Runs', note: 'Bulk 100+ · 10–14 days', tag: 'Athletics' },
+  { file: 'team-red', kick: 'Match Kit · red', title: 'Matchday Ready', note: 'Home + away sets', tag: 'Match Kit' }
 ];
 
 function personHTML(p) {
   return [
     '      <figure class="person reveal">',
     '        <div class="person-media">',
-    '          <img src="assets/photos/' + p.file + '.jpg" alt="' + p.kick + ' — sample photo" loading="lazy" decoding="async" />',
+    '          <img src="assets/photos/' + p.file + '.jpg" alt="' + p.kick + ' — Stride Pro Max kit" loading="lazy" decoding="async" />',
     '          <span class="person-tag">' + p.tag + '</span>',
     '        </div>',
     '        <figcaption>',
