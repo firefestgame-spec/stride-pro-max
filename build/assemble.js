@@ -425,12 +425,17 @@ function productFrom(c, i) {
 }
 const PRODUCTS = CATALOG.map(productFrom);
 
+function photoSrc(photo) {
+  const inShirts = fs.existsSync(path.join(DIR, '..', 'site', 'assets', 'shirts', photo + '.jpg'));
+  return 'assets/' + (inShirts ? 'shirts' : 'photos') + '/' + photo + '.jpg';
+}
+
 function cardHTML(p) {
   const off = Math.round((1 - p.pkr / p.opkr) * 100);
   return [
     '        <article class="pcard has-photo reveal" data-cat="' + p.cat + '" data-price="' + p.pkr + '" data-rating="' + p.rating + '" data-search="' + p.search + '" data-sku="' + p.sku + '" data-name="' + p.name + '" data-color="' + p.color + '" data-fabric="' + p.fabric + '" data-gsm="' + p.gsm + '" data-sizes="' + p.sizes + '" data-desc="' + p.desc + '">',
     '          <div class="pcard-media">',
-    '            <img class="pcard-photo" src="assets/shirts/' + p.photo + '.jpg" alt="' + p.name + ' — product photo" loading="lazy" decoding="async" />',
+    '            <img class="pcard-photo" src="' + photoSrc(p.photo) + '" alt="' + p.name + ' — product photo" loading="lazy" decoding="async" />',
     '            <span class="ptag ' + p.tagClass + '">' + p.tag + '</span>',
     '            <button class="pwish" data-sku="' + p.sku + '" aria-label="Save to wishlist" title="Save to wishlist">',
     '              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>',
@@ -775,7 +780,7 @@ const PEOPLE_CARDS = PEOPLE.map(personHTML).join('\n');
 /* ------------------------------------------------------------
    ASSEMBLE
    ------------------------------------------------------------ */
-const css = read('css1.css') + '\n' + read('css2.css') + '\n' + read('css3.css') + '\n' + read('css4.css');
+const css = read('css1.css') + '\n' + read('css2.css') + '\n' + read('css3.css') + '\n' + read('css4.css') + '\n' + read('css5.css');
 const body1 = read('body1.html');
 const body2 = read('body2.html');
 const body3 = read('body3.html');
