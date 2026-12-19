@@ -9,8 +9,9 @@ Zero-dependency Node.js website for **Stride Pro Max** (Sialkot, Punjab, Pakista
 
 | Path | Purpose |
 | --- | --- |
-| `site/index.html` | Main website (exactly 20,000 lines, 28 real-photo products, PKR/USD/SAR currency, cart, bulk discounts, wishlist, lookbook, tracking, command palette). Built from `build/` — do not edit by hand. |
+| `site/index.html` | Main website (exactly 20,000 lines, 32 real-photo products (incl. 380 GSM hoodies), PKR/USD/SAR currency, cart, bulk discounts, wishlist, lookbook, tracking, command palette). Built from `build/` — do not edit by hand. |
 | `site/links.html` | Instagram link-in-bio page (`@stridepromax`), all links working. |
+| `site/bio.html` | Bio page with tap-to-open profile view and girls & women categories. |
 | `site/admin.html` | Live order dashboard (token protected). |
 | `server/server.js` | Order server + static file server + JSON API (`/api/order`, `/api/quote`, `/api/subscribe`, `/api/track`, `/api/orders`, `/api/status`, `/api/inquiries`, `/api/inquiry-status`, `/api/ping`). |
 | `data/orders.json` | Saved orders (starts as `[]`). |
@@ -132,7 +133,7 @@ These can serve `site/` (`index.html`, `links.html`) for free, but they cannot r
 
 ## Test checklist
 
-- `node build/assemble.js` → 20,000 lines, 28 products.
+- `node build/assemble.js` → 20,000 lines, 32 products.
 - `node build/check.js` → card/token checks pass.
 - Open `/` → catalog, cart, currency switch (PKR/USD/SAR), place a test order.
 - Quote form → toast with `SPM-Q-...` ref; newsletter → subscribed; fallback opens WhatsApp / email if server is offline.

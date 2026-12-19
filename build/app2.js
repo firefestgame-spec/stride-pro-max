@@ -332,6 +332,26 @@
       });
     });
 
+    /* deep links from bio page: index.html?cat=sets&q=jersey#catalog */
+    try {
+      var qs = new URLSearchParams(location.search || '');
+      var wantCat = (qs.get('cat') || '').toLowerCase();
+      var wantQ = (qs.get('q') || '').trim();
+      if (wantQ) {
+        state.q = wantQ.toLowerCase();
+        if (search) search.value = wantQ;
+      }
+      if (wantCat) {
+        var targetChip = chips.filter(function (c) { return c.dataset.filter === wantCat; })[0];
+        if (targetChip) {
+          chips.forEach(function (c) { c.classList.remove('active'); });
+          targetChip.classList.add('active');
+          state.filter = wantCat;
+        }
+      }
+      if (wantCat || wantQ) render(false);
+    } catch (e) {}
+
     render(false);
   }
 
