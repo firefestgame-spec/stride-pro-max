@@ -318,7 +318,7 @@
     }
 
     /* category tiles jump into catalog with filter */
-    $$('.cat[data-cat], .hero-card[data-cat]').forEach(function (tile) {
+    $$('.cat[data-cat], .hero-card[data-cat], .drop-band[data-cat]').forEach(function (tile) {
       tile.addEventListener('click', function () {
         var f = tile.dataset.cat;
         var chip = chips.filter(function (c) { return c.dataset.filter === f; })[0];
