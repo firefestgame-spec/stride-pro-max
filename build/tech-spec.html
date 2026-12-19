@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>STIRDEPROMAX — Technical Specification Sheet — Elite Heavyweight Hoodie</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #17181B;
+    font-size: 8.2pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #fff;
+  }
+
+  /* header */
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: #0B0C0F; color: #fff; border-radius: 8px;
+    padding: 11px 15px; margin-bottom: 4mm; border: 1px solid #202229;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark {
+    width: 30px; height: 30px; border-radius: 8px; flex: none;
+    background: linear-gradient(145deg,#FF7E3F,#E84500);
+    display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  .mark svg { width: 18px; height: 18px; display: block; }
+  .brand-name { font-family: Impact, 'Arial Black', sans-serif; font-size: 16pt; letter-spacing: 1px; line-height: .95; }
+  .brand-name small { display: block; font-family: 'Segoe UI',Arial,sans-serif; font-size: 5pt; font-weight: 700; letter-spacing: 2.8px; color: #A8A8B0; margin-top: 3px; }
+  .doc-type { text-align: right; }
+  .doc-type b { display: block; font-size: 6.6pt; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; color: #EBDCC0; }
+  .doc-type span { display: block; font-size: 6.4pt; color: #93939D; margin-top: 3px; letter-spacing: .04em; }
+  .rule { height: 2.4px; background: #FF5A1F; border-radius: 3px; margin: 0 0 4mm; }
+
+  /* product block */
+  .product {
+    display: grid; grid-template-columns: 33mm 1fr; gap: 6mm; align-items: center;
+    border: 1px solid #E4E2DC; border-radius: 8px; padding: 3.6mm;
+    background: linear-gradient(120deg,#FBFAF7,#FFFFFF 70%);
+    margin-bottom: 3.6mm; break-inside: avoid;
+  }
+  .product-img { width: 33mm; height: 33mm; border-radius: 6px; overflow: hidden; background: #F1EFE9; border: 1px solid #E7E4DC; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .eyebrow { font-size: 6.1pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #B4491F; margin: 0 0 1.8mm; }
+  h1 { font-family: Impact, 'Arial Black', sans-serif; font-weight: 400; font-size: 18pt; line-height: .98; letter-spacing: .3px; margin: 0 0 1.8mm; text-transform: uppercase; }
+  .sub { color: #5D5E64; font-size: 7.8pt; margin: 0 0 2.2mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .chip { font-size: 6pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 1px solid #E1DED6; background: #F7F5EF; color: #3E3F44; border-radius: 20px; padding: 1.2mm 2.4mm; white-space: nowrap; }
+  .chip.hot { background: #FFF1EA; border-color: #FFC7B1; color: #B4491F; }
+
+  /* sections */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm; }
+  section { break-inside: avoid; page-break-inside: avoid; }
+  .card { border: 1px solid #E4E2DC; border-radius: 7px; overflow: hidden; background: #fff; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2.2mm 3.2mm; border-bottom: 1px solid #ECE9E2; background: #F7F5F0; }
+  .card-head h2 { margin: 0; font-family: Impact, 'Arial Black', sans-serif; font-weight: 400; font-size: 9.2pt; letter-spacing: .5px; text-transform: uppercase; color: #17181B; }
+  .card-head span { font-size: 5.6pt; font-weight: 800; letter-spacing: .16em; color: #A0A0A8; text-transform: uppercase; }
+  .rows { padding: 1.8mm 3.2mm 2.2mm; }
+  .row { display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; padding: 1.1mm 0; border-bottom: 1px dotted #E8E5DE; }
+  .row:last-child { border-bottom: 0; }
+  .row dt { margin: 0; color: #74757C; font-size: 7.1pt; font-weight: 500; }
+  .row dd { margin: 0; font-size: 7.3pt; font-weight: 600; color: #1B1C20; }
+
+  /* size chart */
+  .table-card { margin-top: 3.4mm; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: #111216; color: #fff; font-size: 6.1pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2mm 2.2mm; text-align: center; border-right: 1px solid #2B2C32; }
+  thead th:first-child { text-align: left; padding-left: 3.2mm; }
+  thead th:last-child { border-right: 0; }
+  tbody td { padding: 1.85mm 2.2mm; font-size: 7.3pt; text-align: center; border-bottom: 1px solid #EDEAE3; border-right: 1px solid #F1EEE8; color: #2A2B30; font-weight: 600; }
+  tbody td:first-child { text-align: left; padding-left: 3.2mm; font-weight: 500; color: #62636A; }
+  tbody td:last-child { border-right: 0; }
+  tbody tr:nth-child(even) td { background: #FAF9F6; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  /* care */
+  .care-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2mm; padding: 2.4mm 3.2mm 2.8mm; }
+  .care-item { border: 1px solid #EDEAE3; border-radius: 5px; padding: 1.9mm 2.2mm; background: #FCFBF8; }
+  .care-item b { display: block; font-size: 5.9pt; letter-spacing: .12em; text-transform: uppercase; color: #B4491F; margin-bottom: .8mm; }
+  .care-item span { font-size: 6.7pt; color: #4C4D53; line-height: 1.4; display: block; }
+
+  .note { display: flex; gap: 3mm; align-items: flex-start; border: 1px solid #EBDCC0; background: #FBF6EC; border-radius: 7px; padding: 2.6mm 3.4mm; margin-top: 3.4mm; break-inside: avoid; }
+  .note i { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: #EBDCC0; color: #6B4E16; font-style: normal; font-size: 6.2pt; font-weight: 800; display: grid; place-items: center; margin-top: .3mm; }
+  .note p { margin: 0; font-size: 6.9pt; line-height: 1.55; color: #6B5A38; }
+
+  /* footer */
+  .doc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4mm; padding-top: 2.4mm; border-top: 1px solid #E4E2DC; font-size: 6.2pt; color: #8B8C93; }
+  .doc-foot b { color: #232428; font-weight: 700; letter-spacing: .03em; }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.2 17 L6.4 12 H9.6 L6.4 17 Z" fill="#0A0A0C"/>
+          <path d="M8.8 17 L12 7 H15.2 L12 17 Z" fill="#0A0A0C"/>
+          <path d="M14.4 17 L17.6 9.5 H20.8 L17.6 17 Z" fill="#FF5A1F"/>
+        </svg>
+      </span>
+      <span class="brand-name">STIRDEPROMAX<small>PREMIUM SPORTSWEAR MANUFACTURING</small></span>
+    </div>
+    <div class="doc-type">
+      <b>Technical Specification Sheet</b>
+      <span>Elite Heavyweight Hoodie &nbsp;·&nbsp; SPX-HW-450-001</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="product">
+    <div class="product-img"><img src="../site/assets/shirts/hoodie-black.jpg" alt="Elite Heavyweight Hoodie" /></div>
+    <div>
+      <p class="eyebrow">Premium Sportswear</p>
+      <h1>Elite Heavyweight Hoodie</h1>
+      <p class="sub">Style Code: SPX-HW-450-001 &nbsp;·&nbsp; Unisex &nbsp;·&nbsp; Oversized / Drop Shoulder</p>
+      <div class="chips">
+        <span class="chip hot">450GSM Cotton Fleece</span>
+        <span class="chip">MOQ 50 Pieces</span>
+        <span class="chip">15-21 Days</span>
+        <span class="chip">OEKO-TEX Standard 100</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section class="card">
+      <div class="card-head"><h2>Product Information</h2><span>01</span></div>
+      <dl class="rows">
+        <div class="row"><dt>Product Name</dt><dd>Elite Heavyweight Hoodie</dd></div>
+        <div class="row"><dt>Style Code</dt><dd>SPX-HW-450-001</dd></div>
+        <div class="row"><dt>Category</dt><dd>Premium Sportswear</dd></div>
+        <div class="row"><dt>Season</dt><dd>All Season</dd></div>
+        <div class="row"><dt>Gender</dt><dd>Unisex</dd></div>
+        <div class="row"><dt>Fit Type</dt><dd>Oversized / Drop Shoulder</dd></div>
+        <div class="row"><dt>MOQ</dt><dd>50 Pieces (Custom)</dd></div>
+        <div class="row"><dt>Lead Time</dt><dd>15-21 Days</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Fabric Specifications</h2><span>02</span></div>
+      <dl class="rows">
+        <div class="row"><dt>Fabric Type</dt><dd>450GSM Heavyweight Cotton Fleece</dd></div>
+        <div class="row"><dt>Composition</dt><dd>80% Premium Cotton / 20% Polyester</dd></div>
+        <div class="row"><dt>Weight</dt><dd>450 GSM (Grams per Square Meter)</dd></div>
+        <div class="row"><dt>Texture</dt><dd>Brushed Interior / Smooth Exterior</dd></div>
+        <div class="row"><dt>Colors</dt><dd>Black, Charcoal, Navy, Burgundy, Cream, Custom</dd></div>
+        <div class="row"><dt>Pre-Shrunk</dt><dd>Yes - Garment Dyed &amp; Pre-Shrunk</dd></div>
+        <div class="row"><dt>Certification</dt><dd>OEKO-TEX Standard 100</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:3.4mm">
+    <div class="card-head"><h2>Construction Details</h2><span>03</span></div>
+    <dl class="rows" style="columns:2;column-gap:7mm">
+      <div class="row" style="break-inside:avoid"><dt>Stitching</dt><dd>Double-needle reinforced seams throughout</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Shoulder</dt><dd>Drop-shoulder construction, 6cm drop</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Cuffs</dt><dd>Ribbed knit cuffs, 2x2 rib, 7cm height</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Hem</dt><dd>Ribbed waistband, 8cm height, reinforced</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Hood</dt><dd>Double-layered hood with structured shape</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Pocket</dt><dd>Kangaroo pouch with bar-tack reinforcement</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Drawstring</dt><dd>Flat cotton drawstring with metal aglets</dd></div>
+      <div class="row" style="break-inside:avoid"><dt>Neck</dt><dd>Ribbed collar with interior taping</dd></div>
+    </dl>
+  </section>
+
+  <section class="card table-card">
+    <div class="card-head"><h2>Size Chart (CM)</h2><span>04</span></div>
+    <table>
+      <thead>
+        <tr><th>Measurement</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Chest Width</td><td>56</td><td>60</td><td>64</td><td>68</td><td>72</td></tr>
+        <tr><td>Body Length</td><td>68</td><td>70</td><td>72</td><td>74</td><td>76</td></tr>
+        <tr><td>Shoulder Width</td><td>52</td><td>54</td><td>56</td><td>58</td><td>60</td></tr>
+        <tr><td>Sleeve Length</td><td>60</td><td>62</td><td>64</td><td>66</td><td>68</td></tr>
+        <tr><td>Hood Height</td><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cols" style="margin-top:3.4mm">
+    <section class="card">
+      <div class="card-head"><h2>Hardware &amp; Trims</h2><span>05</span></div>
+      <dl class="rows">
+        <div class="row"><dt>Aglets</dt><dd>Matte metal (gunmetal/gold/rose gold)</dd></div>
+        <div class="row"><dt>Zipper</dt><dd>YKK premium metal zip, matte finish</dd></div>
+        <div class="row"><dt>Labels</dt><dd>Woven main label + printed care label</dd></div>
+        <div class="row"><dt>Hang Tag</dt><dd>Custom branded hang tag with string</dd></div>
+        <div class="row"><dt>Packaging</dt><dd>Individual polybag + branded sticker seal</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Customization Options</h2><span>06</span></div>
+      <dl class="rows">
+        <div class="row"><dt>Embroidery</dt><dd>3D Puff, Flat, Tonal - Chest/Back/Sleeve</dd></div>
+        <div class="row"><dt>Printing</dt><dd>DTG, Sublimation, Plastisol - Full color</dd></div>
+        <div class="row"><dt>Color Match</dt><dd>Pantone color matching available</dd></div>
+        <div class="row"><dt>Labels</dt><dd>Woven labels, printed labels, hang tags</dd></div>
+        <div class="row"><dt>Packaging</dt><dd>Custom polybags, boxes, tissue paper</dd></div>
+        <div class="row"><dt>Design</dt><dd>Free tech pack development for bulk orders</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:3.4mm">
+    <div class="card-head"><h2>Care Instructions</h2><span>07</span></div>
+    <div class="care-grid">
+      <div class="care-item"><b>Wash</b><span>Machine wash cold (30C), inside out</span></div>
+      <div class="care-item"><b>Bleach</b><span>Do not bleach</span></div>
+      <div class="care-item"><b>Dry</b><span>Tumble dry low or hang dry</span></div>
+      <div class="care-item"><b>Iron</b><span>Iron on low heat, avoid embroidery areas</span></div>
+      <div class="care-item"><b>Dry Clean</b><span>Do not dry clean</span></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <i>i</i>
+    <p>All specifications subject to manufacturing tolerances of +/- 2%</p>
+  </div>
+
+  <div class="doc-foot">
+    <span><b>Stirdepromax</b> | Premium Sportswear Manufacturing</span>
+    <span>Technical Specification Sheet &nbsp;·&nbsp; SPX-HW-450-001</span>
+  </div>
+
+</body>
+</html>
