@@ -2107,8 +2107,8 @@
   }
   .hero-media{position:absolute;inset:0;z-index:-2}
   .hero-media img{
-    width:100%;height:100%;object-fit:cover;object-position:50% 34%;
-    filter:grayscale(.1) contrast(1.07) brightness(.82) saturate(.96);
+    width:100%;height:100%;object-fit:cover;object-position:50% 24%;
+    filter:grayscale(.05) contrast(1.08) brightness(.82) saturate(1);
   }
   .hero-veil{
     position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -2135,7 +2135,7 @@
   }
   @keyframes heroGrad{from{background-position:0% 0}to{background-position:100% 0}}
   .hero h1 .stroke{
-    color:transparent;-webkit-text-stroke:1.3px rgba(245,244,240,.66);opacity:1;text-shadow:none;
+    color:transparent;-webkit-text-stroke:1.4px rgba(245,244,240,.78);opacity:1;text-shadow:none;
   }
   @supports not ((-webkit-text-stroke:1px #fff) or (text-stroke:1px #fff)){
     .hero h1 .stroke{color:rgba(245,244,240,.42)}
@@ -2204,8 +2204,8 @@
     .hero-stats > div > span{font-size:7.5px;letter-spacing:.13em}
     .hero-media{position:relative;inset:auto;order:2;width:100%;height:auto;border-top:1px solid rgba(255,255,255,.08)}
     .hero-media img{
-      width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%;
-      filter:grayscale(.05) contrast(1.05) brightness(.88) saturate(.96);
+      width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;
+      filter:grayscale(.04) contrast(1.06) brightness(.88) saturate(1);
     }
     .hero-veil{display:none}
   }
@@ -2214,6 +2214,53 @@
     .hero-stats{flex-wrap:wrap;gap:16px 0}
     .hero-stats > div{flex:1 1 42%}
     .hero-stats > div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
+  }
+
+  /* ---------------- NEW DROP BAND ---------------- */
+  .drop-sec{padding:0 0 100px}
+  .drop-band{
+    display:grid;grid-template-columns:minmax(0,1.35fr) auto auto;align-items:center;gap:30px;
+    padding:26px 28px;border-radius:22px;border:1px solid rgba(255,255,255,.1);
+    background:radial-gradient(70% 170% at 0% 0%,rgba(255,90,31,.13),transparent 56%),linear-gradient(100deg,#121317,#0A0B0E 72%);
+    color:inherit;text-decoration:none;box-shadow:0 40px 80px -60px #000;
+    transition:border-color .3s,transform .45s var(--ease),box-shadow .45s;
+  }
+  .drop-band:hover{border-color:rgba(255,255,255,.21);transform:translateY(-3px);box-shadow:0 46px 90px -56px #000}
+  .drop-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .drop-copy .sec-kicker{margin:0 0 2px}
+  .drop-title{font-size:clamp(26px,3vw,38px);line-height:.95;letter-spacing:.014em;color:#F5F4F0}
+  .drop-sub{font-size:12px;line-height:1.7;color:#9898A4;max-width:580px}
+  .drop-sub b{color:var(--sand);font-weight:700}
+  .drop-sub s{color:#6C6C78;margin-left:4px;font-size:11px}
+  .drop-thumbs{display:flex;align-items:center}
+  .drop-thumbs img{
+    width:72px;height:72px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:#F2F0EB;margin-left:-15px;box-shadow:0 14px 26px -14px rgba(0,0,0,.95);
+    transition:transform .45s var(--ease),border-color .3s;
+  }
+  .drop-thumbs img:first-child{margin-left:0}
+  .drop-thumbs img:nth-child(2){margin-top:9px}
+  .drop-thumbs img:nth-child(3){margin-top:-5px}
+  .drop-thumbs img:nth-child(4){margin-top:10px}
+  .drop-band:hover .drop-thumbs img{transform:translateY(-4px);border-color:rgba(255,255,255,.32)}
+  .drop-cta{
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:13px 20px;border-radius:100px;
+    font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:#0B0C0F;background:var(--sand);transition:background .25s,box-shadow .3s;
+  }
+  .drop-band:hover .drop-cta{background:#fff;box-shadow:0 16px 30px -18px rgba(235,220,192,.8)}
+  .drop-cta i{font-style:normal;font-size:14px;line-height:1;transition:transform .3s var(--ease)}
+  .drop-band:hover .drop-cta i{transform:translateX(4px)}
+  @media (max-width:1080px){
+    .drop-band{grid-template-columns:minmax(0,1fr) auto;gap:22px}
+    .drop-copy{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .drop-sec{padding:0 0 76px}
+    .drop-band{grid-template-columns:1fr;gap:18px;padding:22px 20px;border-radius:18px}
+    .drop-thumbs img{width:60px;height:60px;border-radius:12px;margin-left:-12px}
+    .drop-thumbs img:first-child{margin-left:0}
+    .drop-cta{justify-self:start;padding:12px 18px}
   }
 
   /* ---------------- MARQUEE ---------------- */
@@ -15020,74 +15067,7 @@
   --brand-12283: hsl(19 88% 46%);
   --brand-12284: hsl(26 88% 59%);
   --brand-12285: hsl(33 88% 42%);
-  --brand-12286: hsl(41 88% 55%);
-  --brand-12287: hsl(48 88% 68%);
-  --brand-12288: hsl(55 88% 51%);
-  --brand-12289: hsl(62 88% 64%);
-  --brand-12290: hsl(70 88% 47%);
-  --brand-12291: hsl(77 88% 60%);
-  --brand-12292: hsl(84 88% 43%);
-  --brand-12293: hsl(92 88% 56%);
-  --brand-12294: hsl(99 88% 69%);
-  --brand-12295: hsl(106 88% 52%);
-  --brand-12296: hsl(114 88% 65%);
-  --brand-12297: hsl(121 88% 48%);
-  --brand-12298: hsl(128 88% 61%);
-  --brand-12299: hsl(135 88% 44%);
-  --brand-12300: hsl(143 88% 57%);
-  --brand-12301: hsl(150 88% 40%);
-  --brand-12302: hsl(157 88% 53%);
-  --brand-12303: hsl(165 88% 66%);
-  --brand-12304: hsl(172 88% 49%);
-  --brand-12305: hsl(179 88% 62%);
-  --brand-12306: hsl(187 88% 45%);
-  --brand-12307: hsl(194 88% 58%);
-  --brand-12308: hsl(201 88% 41%);
-  --brand-12309: hsl(208 88% 54%);
-  --brand-12310: hsl(216 88% 67%);
-  --brand-12311: hsl(223 88% 50%);
-  --brand-12312: hsl(230 88% 63%);
-  --brand-12313: hsl(238 88% 46%);
-  --brand-12314: hsl(245 88% 59%);
-  --brand-12315: hsl(252 88% 42%);
-  --brand-12316: hsl(260 88% 55%);
-  --brand-12317: hsl(267 88% 68%);
-  --brand-12318: hsl(274 88% 51%);
-  --brand-12319: hsl(281 88% 64%);
-  --brand-12320: hsl(289 88% 47%);
-  --brand-12321: hsl(296 88% 60%);
-  --brand-12322: hsl(303 88% 43%);
-  --brand-12323: hsl(311 88% 56%);
-  --brand-12324: hsl(318 88% 69%);
-  --brand-12325: hsl(325 88% 52%);
-  --brand-12326: hsl(333 88% 65%);
-  --brand-12327: hsl(340 88% 48%);
-  --brand-12328: hsl(347 88% 61%);
-  --brand-12329: hsl(354 88% 44%);
-  --brand-12330: hsl(2 88% 57%);
-  --brand-12331: hsl(9 88% 40%);
-  --brand-12332: hsl(16 88% 53%);
-  --brand-12333: hsl(24 88% 66%);
-  --brand-12334: hsl(31 88% 49%);
-  --brand-12335: hsl(38 88% 62%);
-  --brand-12336: hsl(46 88% 45%);
-  --brand-12337: hsl(53 88% 58%);
-  --brand-12338: hsl(60 88% 41%);
-  --brand-12339: hsl(67 88% 54%);
-  --brand-12340: hsl(75 88% 67%);
-  --brand-12341: hsl(82 88% 50%);
-  --brand-12342: hsl(89 88% 63%);
-  --brand-12343: hsl(97 88% 46%);
-  --brand-12344: hsl(104 88% 59%);
-  --brand-12345: hsl(111 88% 42%);
-  --brand-12346: hsl(119 88% 55%);
-  --brand-12347: hsl(126 88% 68%);
-  --brand-12348: hsl(133 88% 51%);
-  --brand-12349: hsl(140 88% 64%);
-  --brand-12350: hsl(148 88% 47%);
-  --brand-12351: hsl(155 88% 60%);
-  --brand-12352: hsl(162 88% 43%);
-  --brand-12353: hsl(170 88% 56%);</style>
+  --brand-12286: hsl(41 88% 55%);</style>
 </head>
 <body>
 <a class="skip-link" href="#catalog">Skip to catalog</a>
@@ -15300,7 +15280,7 @@
 <!-- hero -->
 <section class="hero">
   <div class="hero-media" aria-hidden="true">
-    <img src="assets/photos/player-yellow.jpg" alt="" width="1100" height="733" fetchpriority="high" decoding="async" />
+    <img src="assets/photos/player-white.jpg" alt="" width="1100" height="1375" fetchpriority="high" decoding="async" />
   </div>
   <div class="hero-veil"></div>
   <div class="wrap hero-grid">
@@ -15418,6 +15398,26 @@
         <span class="cat-body"><h3>Branded &amp; Event</h3><p>Corporate merch, event tees and staff uniforms with your logo.</p><span>View all products</span></span>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- new drop band -->
+<section id="drop" class="drop-sec">
+  <div class="wrap">
+    <a class="drop-band reveal" href="#catalog" data-cat="outerwear" aria-label="New drop — Heavyweight Hoodies, shop hoodies">
+      <span class="drop-copy">
+        <span class="sec-kicker">New Drop · 380 GSM Fleece</span>
+        <span class="drop-title display">Heavyweight <span class="accent">Hoodies</span></span>
+        <span class="drop-sub">Shadow Emblem, Navy, Charcoal &amp; Maroon — double-lined hood, metal tips and brushed fleece. Launch price <b class="money" data-pkr="4500" data-usd="16.00" data-sar="60">Rs 4,500</b><s class="money" data-pkr="6750" data-usd="24.00" data-sar="90">Rs 6,750</s> · S–XXL.</span>
+      </span>
+      <span class="drop-thumbs" aria-hidden="true">
+        <img src="assets/shirts/hoodie-charcoal.jpg" alt="" loading="lazy" />
+        <img src="assets/shirts/hoodie-maroon.jpg" alt="" loading="lazy" />
+        <img src="assets/shirts/hoodie-navy.jpg" alt="" loading="lazy" />
+        <img src="assets/shirts/hoodie-black.jpg" alt="" loading="lazy" />
+      </span>
+      <span class="drop-cta">Shop Hoodies <i>→</i></span>
+    </a>
   </div>
 </section>
 
@@ -18404,7 +18404,7 @@
     }
 
     /* category tiles jump into catalog with filter */
-    $$('.cat[data-cat], .hero-card[data-cat]').forEach(function (tile) {
+    $$('.cat[data-cat], .hero-card[data-cat], .drop-band[data-cat]').forEach(function (tile) {
       tile.addEventListener('click', function () {
         var f = tile.dataset.cat;
         var chip = chips.filter(function (c) { return c.dataset.filter === f; })[0];
