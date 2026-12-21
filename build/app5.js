@@ -215,6 +215,7 @@
       { label: 'Worldwide Delivery', note: 'Shipping & times', target: '#shipping' },
       { label: 'Fabric & Size Guide', note: 'GSM, sizes', target: '#guide' },
       { label: 'Reviews', note: 'Customer feedback', target: '#reviews' },
+      { label: 'Company Profile', note: 'Factory proof document', target: '#profile' },
       { label: 'FAQ', note: 'Common questions', target: '#faq' },
       { label: 'Contact', note: 'WhatsApp & email', target: '#contact' }
     ];
@@ -446,5 +447,63 @@
       else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIndex = Math.min(cmdRows.length - 1, cmdIndex + 1); paintActive(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIndex = Math.max(0, cmdIndex - 1); paintActive(); }
       else if (e.key === 'Enter') { e.preventDefault(); activateRow(); }
+    });
+  })();
+
+  /* ============================================================
+     COMPANY PROFILE / PROOF DOCUMENT LIGHTBOX
+     ============================================================ */
+  (function () {
+    'use strict';
+    var links = document.querySelectorAll('[data-proof]');
+    if (!links.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'proof-lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Document preview');
+    box.innerHTML =
+      '<button type="button" class="proof-lb-close" aria-label="Close preview">&times;</button>' +
+      '<div class="proof-lb-stage"></div>' +
+      '<a class="proof-lb-open" href="#" target="_blank" rel="noopener">Open original in new tab ↗</a>';
+    document.body.appendChild(box);
+
+    var stage = box.querySelector('.proof-lb-stage');
+    var img = null;
+    var openLink = box.querySelector('.proof-lb-open');
+    var closeBtn = box.querySelector('.proof-lb-close');
+    var lastFocus = null;
+
+    function close() {
+      box.classList.remove('open');
+      document.documentElement.classList.remove('proof-lb-on');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+    function open(src, alt) {
+      lastFocus = document.activeElement;
+      if (!img) { img = document.createElement('img'); stage.appendChild(img); }
+      img.src = src;
+      img.alt = alt || 'Stride Pro Max factory document';
+      openLink.href = src;
+      box.classList.add('open');
+      document.documentElement.classList.add('proof-lb-on');
+      try { closeBtn.focus(); } catch (e) {}
+    }
+
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
+        var src = a.getAttribute('data-proof') || a.getAttribute('href');
+        var im = a.querySelector('img');
+        open(src, im ? im.alt : '');
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('open')) close();
     });
   })();

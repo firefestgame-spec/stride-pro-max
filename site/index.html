@@ -2781,6 +2781,78 @@
     .hero-card{transition:none}
   }
 
+  /* ---------------- FACTORY PHOTO PROOF ---------------- */
+  .fproof{margin-top:54px;padding-top:44px;border-top:1px solid rgba(255,255,255,.07)}
+  .fproof-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:24px;flex-wrap:wrap}
+  .fproof-head h3{font-size:clamp(26px,3vw,38px);line-height:.98;letter-spacing:.014em;margin:8px 0 0}
+  .fproof-head p{max-width:430px;color:#9898A4;font-size:12.5px;line-height:1.8;margin:0}
+  .fproof-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fproof-photo{position:relative;margin:0;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.085);background:#0C0D10;box-shadow:var(--shadow-card)}
+  .fproof-photo.wide{grid-column:1 / -1}
+  .fproof-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1728/770}
+  .fproof-photo:not(.wide) img{aspect-ratio:942/416}
+  .fproof-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,10,0) 45%,rgba(7,8,10,.86))}
+  .fproof-photo figcaption{position:absolute;left:18px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:2px}
+  .fproof-photo figcaption b{font-family:var(--display);font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1.1}
+  .fproof-photo figcaption span{font-size:10.5px;color:rgba(255,255,255,.72)}
+  .fproof-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.085);border-radius:16px;overflow:hidden}
+  .fstat{background:linear-gradient(180deg,#101116,#0B0C0F);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+  .fstat b{font-family:var(--display);font-size:clamp(20px,2vw,27px);letter-spacing:.02em;color:var(--sand);line-height:1}
+  .fstat span{font-size:10.5px;line-height:1.45;color:#8E8E99}
+
+  /* ---------------- COMPANY PROFILE / PROOF DOCUMENT ---------------- */
+  .proof{position:relative;display:grid;grid-template-columns:1fr .8fr;gap:46px;align-items:center;padding:40px;border-radius:24px;border:1px solid rgba(255,255,255,.085);background:linear-gradient(135deg,#101116 0%,#0B0C0F 58%,#0F0E0C 100%);overflow:hidden;box-shadow:var(--shadow-card)}
+  .proof::before{content:"";position:absolute;right:-130px;top:-130px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(235,220,192,.09),transparent 66%);pointer-events:none}
+  .proof-copy{position:relative;z-index:1}
+  .proof-copy h2{font-size:clamp(30px,3.4vw,46px);line-height:.96;letter-spacing:.014em;margin:12px 0 16px}
+  .proof-copy > p{color:#9C9CA7;font-size:13px;line-height:1.85;max-width:520px;margin:0}
+  .proof-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+  .proof-list li{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+  .proof-list li i{font-style:normal;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--sand);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:rgba(235,220,192,.08);border:1px solid rgba(235,220,192,.2)}
+  .proof-list b{display:block;font-size:12px;font-weight:650;color:#F3F2EE;letter-spacing:.02em;margin-bottom:3px}
+  .proof-list span{display:block;font-size:11.5px;line-height:1.7;color:#90909B}
+  .proof-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .proof-doc{position:relative;z-index:1;margin:0 auto;display:flex;flex-direction:column;gap:10px;width:100%;max-width:430px}
+  .proof-frame{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#fff;box-shadow:0 34px 70px -34px rgba(0,0,0,.9);transition:transform .35s var(--ease),border-color .35s var(--ease)}
+  .proof-frame:hover{transform:translateY(-4px);border-color:rgba(235,220,192,.45)}
+  .proof-frame img{display:block;width:100%;height:auto}
+  .proof-zoom{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(7,8,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#F5F4F0;font-size:10px;font-weight:600;letter-spacing:.04em;padding:7px 11px;border-radius:100px;border:1px solid rgba(255,255,255,.16);opacity:0;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+  .proof-frame:hover .proof-zoom,.proof-frame:focus-visible .proof-zoom{opacity:1;transform:none}
+  @media (hover:none){.proof-zoom{opacity:1;transform:none}}
+  .proof-zoom svg{flex:none}
+  .proof-doc figcaption{font-size:10.5px;color:#84848F;text-align:center;letter-spacing:.02em}
+
+  /* ---------------- PROOF LIGHTBOX ---------------- */
+  .proof-lb{position:fixed;inset:0;z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;background:rgba(4,5,7,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .proof-lb.open{display:flex}
+  .proof-lb-stage{display:flex;align-items:center;justify-content:center;max-width:94vw;max-height:82vh}
+  .proof-lb img{max-width:min(920px,94vw);max-height:82vh;width:auto;height:auto;border-radius:12px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);background:#fff}
+  .proof-lb-close{position:absolute;top:18px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .proof-lb-close:hover{background:var(--accent);border-color:var(--accent)}
+  .proof-lb-open{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sand);text-decoration:none;border-bottom:1px solid rgba(235,220,192,.35);padding-bottom:2px}
+  .proof-lb-open:hover{color:#fff;border-color:#fff}
+  html.proof-lb-on,html.proof-lb-on body{overflow:hidden}
+
+  @media (max-width:960px){
+    .proof{grid-template-columns:1fr;gap:30px;padding:28px}
+  }
+  @media (max-width:760px){
+    .fproof{margin-top:38px;padding-top:32px}
+    .fproof-head{gap:12px;align-items:flex-start;flex-direction:column}
+    .fproof-photo figcaption{left:14px;bottom:12px}
+    .fproof-photo figcaption b{font-size:12.5px}
+    .fstat{padding:14px}
+  }
+  @media (max-width:520px){
+    .fproof-grid{grid-template-columns:1fr}
+    .fproof-photo.wide{grid-column:auto}
+    .fproof-photo img,.fproof-photo:not(.wide) img{aspect-ratio:16/10}
+    .proof{padding:22px 16px;border-radius:18px;gap:24px}
+    .proof-list li{padding:11px 12px;gap:10px}
+    .proof-actions .btn{flex:1;justify-content:center}
+    .proof-lb{padding:16px}
+  }
+
 </style>
 <style id="tokens">  --brand-0001: hsl(0 88% 40%);
   --brand-0002: hsl(7 88% 53%);
@@ -14877,196 +14949,7 @@
   --brand-12093: hsl(72 88% 66%);
   --brand-12094: hsl(79 88% 49%);
   --brand-12095: hsl(86 88% 62%);
-  --brand-12096: hsl(94 88% 45%);
-  --brand-12097: hsl(101 88% 58%);
-  --brand-12098: hsl(108 88% 41%);
-  --brand-12099: hsl(115 88% 54%);
-  --brand-12100: hsl(123 88% 67%);
-  --brand-12101: hsl(130 88% 50%);
-  --brand-12102: hsl(137 88% 63%);
-  --brand-12103: hsl(145 88% 46%);
-  --brand-12104: hsl(152 88% 59%);
-  --brand-12105: hsl(159 88% 42%);
-  --brand-12106: hsl(167 88% 55%);
-  --brand-12107: hsl(174 88% 68%);
-  --brand-12108: hsl(181 88% 51%);
-  --brand-12109: hsl(188 88% 64%);
-  --brand-12110: hsl(196 88% 47%);
-  --brand-12111: hsl(203 88% 60%);
-  --brand-12112: hsl(210 88% 43%);
-  --brand-12113: hsl(218 88% 56%);
-  --brand-12114: hsl(225 88% 69%);
-  --brand-12115: hsl(232 88% 52%);
-  --brand-12116: hsl(240 88% 65%);
-  --brand-12117: hsl(247 88% 48%);
-  --brand-12118: hsl(254 88% 61%);
-  --brand-12119: hsl(261 88% 44%);
-  --brand-12120: hsl(269 88% 57%);
-  --brand-12121: hsl(276 88% 40%);
-  --brand-12122: hsl(283 88% 53%);
-  --brand-12123: hsl(291 88% 66%);
-  --brand-12124: hsl(298 88% 49%);
-  --brand-12125: hsl(305 88% 62%);
-  --brand-12126: hsl(313 88% 45%);
-  --brand-12127: hsl(320 88% 58%);
-  --brand-12128: hsl(327 88% 41%);
-  --brand-12129: hsl(334 88% 54%);
-  --brand-12130: hsl(342 88% 67%);
-  --brand-12131: hsl(349 88% 50%);
-  --brand-12132: hsl(356 88% 63%);
-  --brand-12133: hsl(4 88% 46%);
-  --brand-12134: hsl(11 88% 59%);
-  --brand-12135: hsl(18 88% 42%);
-  --brand-12136: hsl(26 88% 55%);
-  --brand-12137: hsl(33 88% 68%);
-  --brand-12138: hsl(40 88% 51%);
-  --brand-12139: hsl(47 88% 64%);
-  --brand-12140: hsl(55 88% 47%);
-  --brand-12141: hsl(62 88% 60%);
-  --brand-12142: hsl(69 88% 43%);
-  --brand-12143: hsl(77 88% 56%);
-  --brand-12144: hsl(84 88% 69%);
-  --brand-12145: hsl(91 88% 52%);
-  --brand-12146: hsl(99 88% 65%);
-  --brand-12147: hsl(106 88% 48%);
-  --brand-12148: hsl(113 88% 61%);
-  --brand-12149: hsl(120 88% 44%);
-  --brand-12150: hsl(128 88% 57%);
-  --brand-12151: hsl(135 88% 40%);
-  --brand-12152: hsl(142 88% 53%);
-  --brand-12153: hsl(150 88% 66%);
-  --brand-12154: hsl(157 88% 49%);
-  --brand-12155: hsl(164 88% 62%);
-  --brand-12156: hsl(172 88% 45%);
-  --brand-12157: hsl(179 88% 58%);
-  --brand-12158: hsl(186 88% 41%);
-  --brand-12159: hsl(193 88% 54%);
-  --brand-12160: hsl(201 88% 67%);
-  --brand-12161: hsl(208 88% 50%);
-  --brand-12162: hsl(215 88% 63%);
-  --brand-12163: hsl(223 88% 46%);
-  --brand-12164: hsl(230 88% 59%);
-  --brand-12165: hsl(237 88% 42%);
-  --brand-12166: hsl(245 88% 55%);
-  --brand-12167: hsl(252 88% 68%);
-  --brand-12168: hsl(259 88% 51%);
-  --brand-12169: hsl(266 88% 64%);
-  --brand-12170: hsl(274 88% 47%);
-  --brand-12171: hsl(281 88% 60%);
-  --brand-12172: hsl(288 88% 43%);
-  --brand-12173: hsl(296 88% 56%);
-  --brand-12174: hsl(303 88% 69%);
-  --brand-12175: hsl(310 88% 52%);
-  --brand-12176: hsl(318 88% 65%);
-  --brand-12177: hsl(325 88% 48%);
-  --brand-12178: hsl(332 88% 61%);
-  --brand-12179: hsl(339 88% 44%);
-  --brand-12180: hsl(347 88% 57%);
-  --brand-12181: hsl(354 88% 40%);
-  --brand-12182: hsl(1 88% 53%);
-  --brand-12183: hsl(9 88% 66%);
-  --brand-12184: hsl(16 88% 49%);
-  --brand-12185: hsl(23 88% 62%);
-  --brand-12186: hsl(31 88% 45%);
-  --brand-12187: hsl(38 88% 58%);
-  --brand-12188: hsl(45 88% 41%);
-  --brand-12189: hsl(52 88% 54%);
-  --brand-12190: hsl(60 88% 67%);
-  --brand-12191: hsl(67 88% 50%);
-  --brand-12192: hsl(74 88% 63%);
-  --brand-12193: hsl(82 88% 46%);
-  --brand-12194: hsl(89 88% 59%);
-  --brand-12195: hsl(96 88% 42%);
-  --brand-12196: hsl(104 88% 55%);
-  --brand-12197: hsl(111 88% 68%);
-  --brand-12198: hsl(118 88% 51%);
-  --brand-12199: hsl(125 88% 64%);
-  --brand-12200: hsl(133 88% 47%);
-  --brand-12201: hsl(140 88% 60%);
-  --brand-12202: hsl(147 88% 43%);
-  --brand-12203: hsl(155 88% 56%);
-  --brand-12204: hsl(162 88% 69%);
-  --brand-12205: hsl(169 88% 52%);
-  --brand-12206: hsl(177 88% 65%);
-  --brand-12207: hsl(184 88% 48%);
-  --brand-12208: hsl(191 88% 61%);
-  --brand-12209: hsl(198 88% 44%);
-  --brand-12210: hsl(206 88% 57%);
-  --brand-12211: hsl(213 88% 40%);
-  --brand-12212: hsl(220 88% 53%);
-  --brand-12213: hsl(228 88% 66%);
-  --brand-12214: hsl(235 88% 49%);
-  --brand-12215: hsl(242 88% 62%);
-  --brand-12216: hsl(250 88% 45%);
-  --brand-12217: hsl(257 88% 58%);
-  --brand-12218: hsl(264 88% 41%);
-  --brand-12219: hsl(271 88% 54%);
-  --brand-12220: hsl(279 88% 67%);
-  --brand-12221: hsl(286 88% 50%);
-  --brand-12222: hsl(293 88% 63%);
-  --brand-12223: hsl(301 88% 46%);
-  --brand-12224: hsl(308 88% 59%);
-  --brand-12225: hsl(315 88% 42%);
-  --brand-12226: hsl(323 88% 55%);
-  --brand-12227: hsl(330 88% 68%);
-  --brand-12228: hsl(337 88% 51%);
-  --brand-12229: hsl(344 88% 64%);
-  --brand-12230: hsl(352 88% 47%);
-  --brand-12231: hsl(359 88% 60%);
-  --brand-12232: hsl(6 88% 43%);
-  --brand-12233: hsl(14 88% 56%);
-  --brand-12234: hsl(21 88% 69%);
-  --brand-12235: hsl(28 88% 52%);
-  --brand-12236: hsl(36 88% 65%);
-  --brand-12237: hsl(43 88% 48%);
-  --brand-12238: hsl(50 88% 61%);
-  --brand-12239: hsl(57 88% 44%);
-  --brand-12240: hsl(65 88% 57%);
-  --brand-12241: hsl(72 88% 40%);
-  --brand-12242: hsl(79 88% 53%);
-  --brand-12243: hsl(87 88% 66%);
-  --brand-12244: hsl(94 88% 49%);
-  --brand-12245: hsl(101 88% 62%);
-  --brand-12246: hsl(109 88% 45%);
-  --brand-12247: hsl(116 88% 58%);
-  --brand-12248: hsl(123 88% 41%);
-  --brand-12249: hsl(130 88% 54%);
-  --brand-12250: hsl(138 88% 67%);
-  --brand-12251: hsl(145 88% 50%);
-  --brand-12252: hsl(152 88% 63%);
-  --brand-12253: hsl(160 88% 46%);
-  --brand-12254: hsl(167 88% 59%);
-  --brand-12255: hsl(174 88% 42%);
-  --brand-12256: hsl(182 88% 55%);
-  --brand-12257: hsl(189 88% 68%);
-  --brand-12258: hsl(196 88% 51%);
-  --brand-12259: hsl(203 88% 64%);
-  --brand-12260: hsl(211 88% 47%);
-  --brand-12261: hsl(218 88% 60%);
-  --brand-12262: hsl(225 88% 43%);
-  --brand-12263: hsl(233 88% 56%);
-  --brand-12264: hsl(240 88% 69%);
-  --brand-12265: hsl(247 88% 52%);
-  --brand-12266: hsl(255 88% 65%);
-  --brand-12267: hsl(262 88% 48%);
-  --brand-12268: hsl(269 88% 61%);
-  --brand-12269: hsl(276 88% 44%);
-  --brand-12270: hsl(284 88% 57%);
-  --brand-12271: hsl(291 88% 40%);
-  --brand-12272: hsl(298 88% 53%);
-  --brand-12273: hsl(306 88% 66%);
-  --brand-12274: hsl(313 88% 49%);
-  --brand-12275: hsl(320 88% 62%);
-  --brand-12276: hsl(328 88% 45%);
-  --brand-12277: hsl(335 88% 58%);
-  --brand-12278: hsl(342 88% 41%);
-  --brand-12279: hsl(349 88% 54%);
-  --brand-12280: hsl(357 88% 67%);
-  --brand-12281: hsl(4 88% 50%);
-  --brand-12282: hsl(11 88% 63%);
-  --brand-12283: hsl(19 88% 46%);
-  --brand-12284: hsl(26 88% 59%);
-  --brand-12285: hsl(33 88% 42%);</style>
+  --brand-12096: hsl(94 88% 45%);</style>
 </head>
 <body>
 <a class="skip-link" href="#catalog">Skip to catalog</a>
@@ -15264,8 +15147,9 @@
       <a href="#factory"><i>09</i> Our Factory</a>
       <a href="#shipping"><i>10</i> Worldwide Delivery</a>
       <a href="#reviews"><i>11</i> Reviews</a>
-      <a href="#faq"><i>12</i> FAQ</a>
-      <a href="#contact"><i>13</i> Contact</a>
+      <a href="#profile"><i>12</i> Company Profile</a>
+      <a href="#faq"><i>13</i> FAQ</a>
+      <a href="#contact"><i>14</i> Contact</a>
     </nav>
     <div class="mnav-cta">
       <a class="btn btn-primary" href="#studio">Open 3D Studio</a>
@@ -17130,6 +17014,32 @@
         </div>
       </div>
     </div>
+
+    <div class="fproof reveal" aria-label="Inside the Stride Pro Max factory">
+      <div class="fproof-head">
+        <div>
+          <span class="sec-kicker">Inside The Factory</span>
+          <h3 class="display">The Floor Your Order <span class="accent">Is Made On</span></h3>
+        </div>
+        <p>Real photos from our Sialkot unit — cutting, stitching, printing, quality control and packing happen in-house, under one roof.</p>
+      </div>
+      <div class="fproof-grid">
+        <figure class="fproof-photo wide">
+          <img src="assets/factory/factory-floor.jpg" alt="Stride Pro Max factory floor in Sialkot with the STRIDE PRO MAX sign and the production team at work" loading="lazy" width="1728" height="770" />
+          <figcaption><b>Factory Floor — Sialkot, Punjab</b><span>In-house cutting · stitching · printing · QC · packing</span></figcaption>
+        </figure>
+        <figure class="fproof-photo">
+          <img src="assets/factory/factory-stitching.jpg" alt="Skilled stitching operators working on hoodies and sportswear in the Sialkot factory" loading="lazy" width="942" height="416" />
+          <figcaption><b>Bulk Production</b><span>1,000–3,000 pcs per bulk order</span></figcaption>
+        </figure>
+        <div class="fproof-stats">
+          <div class="fstat"><b>40</b><span>Skilled factory members</span></div>
+          <div class="fstat"><b>4-Stage</b><span>Quality inspection</span></div>
+          <div class="fstat"><b>1,000–3,000</b><span>Pieces per bulk order</span></div>
+          <div class="fstat"><b>20–30%</b><span>Bulk order discount</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -17351,6 +17261,36 @@
   </div>
 </section>
 
+<!-- company profile / proof document -->
+<section id="profile" style="padding-top:12px">
+  <div class="wrap">
+    <div class="proof reveal">
+      <div class="proof-copy">
+        <span class="sec-kicker">Company Profile · Factory Document</span>
+        <h2 class="display">The Document<br>Behind The <span class="accent">Proof</span></h2>
+        <p>Our official company profile — factory photos, team size, fabric standards, bulk capacity and direct contact details on one page. This is the same document we share with wholesale and brand buyers.</p>
+        <ul class="proof-list">
+          <li><i>01</i><div><b>About Us</b><span>40 skilled factory members · years of manufacturing experience · hundreds of bulk orders fulfilled · in-house cutting, stitching, printing, quality control and packing.</span></div></li>
+          <li><i>02</i><div><b>Fabric &amp; Quality</b><span>Premium 140 GSM performance fabric · breathable, quick-dry, moisture-wicking · colour-fast sublimation printing · reinforced double stitching · 4-stage quality inspection.</span></div></li>
+          <li><i>03</i><div><b>Bulk Orders &amp; Customisation</b><span>1,000–3,000 pieces per bulk order · 20%–30% discount on bulk orders · custom logos, sublimation, embroidery, names and numbers, private labelling.</span></div></li>
+          <li><i>04</i><div><b>Shipping</b><span>Worldwide shipping · all shipping and freight charges are paid by the customer.</span></div></li>
+        </ul>
+        <div class="proof-actions">
+          <a class="btn btn-primary" href="assets/factory/company-profile.jpg" target="_blank" rel="noopener" data-proof="assets/factory/company-profile.jpg">Open Full Document <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#contact">Get a Quote</a>
+        </div>
+      </div>
+      <figure class="proof-doc">
+        <a class="proof-frame" href="assets/factory/company-profile.jpg" target="_blank" rel="noopener" data-proof="assets/factory/company-profile.jpg" aria-label="Open Stride Pro Max company profile and factory document full size">
+          <img src="assets/factory/company-profile.jpg" alt="Stride Pro Max company profile and factory document: Sialkot factory floor photos with STRIDE PRO MAX sign, 40 skilled factory members, premium 140 GSM performance fabric, 4-stage quality inspection, bulk orders 1,000 to 3,000 pieces, 20 to 30 percent discount, worldwide shipping and contact details" loading="lazy" width="1728" height="2416" />
+          <span class="proof-zoom"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg> Tap to open full size</span>
+        </a>
+        <figcaption>Company Profile &amp; Factory Document — Stride Pro Max, Sialkot, Pakistan</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- contact -->
 <section id="contact" style="padding-top:12px">
   <div class="wrap">
@@ -17417,6 +17357,7 @@
         <a href="#guide">Size Chart</a>
         <a href="#" data-open-track="1">Track Order</a>
         <a href="assets/docs/Stride-Pro-Max-Elite-Heavyweight-Hoodie-Tech-Spec.pdf" download>Hoodie Tech Spec (PDF)</a>
+        <a href="#profile">Company Profile</a>
         <a href="#contact">Factory Visit</a>
       </div>
       <div class="foot-col">
@@ -19761,6 +19702,7 @@
       { label: 'Worldwide Delivery', note: 'Shipping & times', target: '#shipping' },
       { label: 'Fabric & Size Guide', note: 'GSM, sizes', target: '#guide' },
       { label: 'Reviews', note: 'Customer feedback', target: '#reviews' },
+      { label: 'Company Profile', note: 'Factory proof document', target: '#profile' },
       { label: 'FAQ', note: 'Common questions', target: '#faq' },
       { label: 'Contact', note: 'WhatsApp & email', target: '#contact' }
     ];
@@ -19992,6 +19934,64 @@
       else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIndex = Math.min(cmdRows.length - 1, cmdIndex + 1); paintActive(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIndex = Math.max(0, cmdIndex - 1); paintActive(); }
       else if (e.key === 'Enter') { e.preventDefault(); activateRow(); }
+    });
+  })();
+
+  /* ============================================================
+     COMPANY PROFILE / PROOF DOCUMENT LIGHTBOX
+     ============================================================ */
+  (function () {
+    'use strict';
+    var links = document.querySelectorAll('[data-proof]');
+    if (!links.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'proof-lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Document preview');
+    box.innerHTML =
+      '<button type="button" class="proof-lb-close" aria-label="Close preview">&times;</button>' +
+      '<div class="proof-lb-stage"></div>' +
+      '<a class="proof-lb-open" href="#" target="_blank" rel="noopener">Open original in new tab ↗</a>';
+    document.body.appendChild(box);
+
+    var stage = box.querySelector('.proof-lb-stage');
+    var img = null;
+    var openLink = box.querySelector('.proof-lb-open');
+    var closeBtn = box.querySelector('.proof-lb-close');
+    var lastFocus = null;
+
+    function close() {
+      box.classList.remove('open');
+      document.documentElement.classList.remove('proof-lb-on');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+    function open(src, alt) {
+      lastFocus = document.activeElement;
+      if (!img) { img = document.createElement('img'); stage.appendChild(img); }
+      img.src = src;
+      img.alt = alt || 'Stride Pro Max factory document';
+      openLink.href = src;
+      box.classList.add('open');
+      document.documentElement.classList.add('proof-lb-on');
+      try { closeBtn.focus(); } catch (e) {}
+    }
+
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
+        var src = a.getAttribute('data-proof') || a.getAttribute('href');
+        var im = a.querySelector('img');
+        open(src, im ? im.alt : '');
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('open')) close();
     });
   })();
 
